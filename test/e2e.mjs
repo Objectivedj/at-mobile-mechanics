@@ -44,6 +44,9 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base, { waitUntil: 'networkidle' });
   await assertNoOverflow(page, 'desktop');
+  if (!(await page.getByRole('link', { name: 'Services', exact: true }).isVisible())) {
+    throw new Error('Desktop navigation links are hidden');
+  }
   await page.screenshot({ path: path.join(shots, 'desktop-hero.png') });
   await page.screenshot({ path: path.join(shots, 'desktop-full.png'), fullPage: true });
   await page.locator('#services').scrollIntoViewIfNeeded();
@@ -54,9 +57,17 @@ try {
   const desktopSticky = await page.locator('.sticky-call').isVisible();
   if (desktopSticky) throw new Error('Sticky call should be mobile-only');
 
+  for (const width of [360, 375, 390]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto(base, { waitUntil: 'networkidle' });
+    await assertNoOverflow(page, `width ${width}`);
+    const headerHeight = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().height);
+    if (headerHeight > 88) throw new Error(`Header is ${headerHeight}px at ${width}px`);
+    const menu = await page.locator('.menu-toggle').isVisible();
+    if (!menu) throw new Error(`Menu button missing at ${width}px`);
+  }
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(base, { waitUntil: 'networkidle' });
-  await assertNoOverflow(page, 'mobile');
   if (!(await page.locator('.sticky-call').isVisible())) throw new Error('Sticky call missing at 375px');
   await page.screenshot({ path: path.join(shots, 'mobile-hero.png') });
   await page.screenshot({ path: path.join(shots, 'mobile-full.png'), fullPage: true });

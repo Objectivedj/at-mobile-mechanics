@@ -224,6 +224,21 @@ export function initForm(form) {
     if (subject) subject.value = `New service request from ${name} — AT Mobile Mechanics`;
     const submit = form.querySelector('[data-submit]');
     if (submit) submit.textContent = 'Sending…';
+    form.querySelector('[data-submit-error]')?.setAttribute('hidden', '');
+  });
+
+  const resetSubmit = () => {
+    form.dataset.submitting = 'false';
+    const submit = form.querySelector('[data-submit]');
+    if (submit) submit.textContent = 'Request Service';
+  };
+
+  window.addEventListener('pageshow', (event) => {
+    resetSubmit();
+    if (event.persisted) {
+      const submitError = form.querySelector('[data-submit-error]');
+      if (submitError) submitError.hidden = false;
+    }
   });
 
   goTo(form, 0);

@@ -60,7 +60,21 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.match(html, /property="og:image"/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /favicon\.svg/);
-  assert.match(html, /4\.8 on Google/);
+  assert.match(html, /Rated highly on Google/);
+  assert.equal(html.includes('4.8 on Google'), false);
+  assert.equal(html.includes('about 19'), false);
+  assert.equal(html.includes('Austin'), false);
+  assert.match(html, /Manor, TX and surrounding areas/);
+  assert.match(html, /Skip the tow<br>for most jobs/);
+  assert.match(html, /Most repairs done on site/);
+  assert.match(html, /Trouble submitting\? Call <a href="tel:\+15123607874">\(512\) 360-7874<\/a>/);
+  assert.match(html, /rel="preload"/);
+  assert.match(html, /as="font"/);
+  assert.match(html, /font-display:\s*optional/);
+  assert.match(html, /tabindex="0"/);
+  assert.match(html, /role="region"/);
+  assert.match(html, /aria-label="Customer reviews"/);
+  assert.match(html, /aria-controls="site-nav-panel"/);
   assert.match(html, /Placeholder — not a real review/);
   assert.match(html, /Not sure \/ diagnose/);
   assert.ok((html.match(/tel:\+15123607874/g) || []).length >= 4);
@@ -72,6 +86,13 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.equal(JSON.stringify(ld).includes('streetAddress'), false);
   assert.equal(JSON.stringify(ld).includes('sameAs'), false);
   assert.equal(JSON.stringify(ld).includes('4.8'), false);
+  assert.equal(JSON.stringify(ld).includes('Austin'), false);
+  assert.equal(ld.areaServed.name, 'Manor');
+  assert.equal(ld.areaServed.containedInPlace.name, 'Texas');
+  for (const offer of ld.hasOfferCatalog.itemListElement) {
+    assert.equal(Object.hasOwn(offer.itemOffered, 'description'), false);
+    assert.ok(offer.itemOffered.name);
+  }
 
   const urls = [...html.matchAll(/https:\/\/formsubmit\.co\/[^"'\s<]+/g)].map((match) => decode(match[0]));
   assert.ok(urls.length >= 1);

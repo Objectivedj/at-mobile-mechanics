@@ -25,7 +25,7 @@ Open `src/data/site.json`.
 
 `phoneDisplay` and `phoneTel` must describe the same number. Example: `(512) 360-7874` and `+15123607874`.
 
-The Facebook link is currently a Facebook **search** for “AT Mobile Mechanics”, because the exact page URL was not on the card. `facebook._todo` is a reminder to replace `facebook.url` with the real page when you have it. Do not put that search link into the structured data `sameAs` field.
+**TODO: the real Facebook page URL is still needed.** The link on the site is only a Facebook search for “AT Mobile Mechanics”, not the business page. Replace `facebook.url` in `src/data/site.json` with the exact page URL when you have it. `facebook._todo` repeats that reminder. Do not add the search link to schema.org `sameAs`.
 
 The headline is in `src/components/Hero.astro`. Colors are the variables at the top of `src/styles/global.css`.
 
@@ -45,7 +45,7 @@ Do not add prices, a license number, a street address, or “years in business�
 
 Open `src/data/reviews.json`.
 
-The cards shipped with the site are **placeholders**. They are not real customer quotes. The page says so. The Google badge (“4.8 on Google”, about 19 reviews) is separate and comes from `rating` in `src/data/site.json`. That badge links to a Google Maps search for “AT Mobile Mechanics Manor TX”. The rating is **not** included in the structured data on purpose.
+The cards shipped with the site are **placeholders**. They are not real customer quotes. The page says so. The Google badge says “Rated highly on Google” and links to a Google Maps search for “AT Mobile Mechanics Manor TX”. It does not show a star number. The rating is **not** included in the structured data.
 
 To add a real review, edit an item (or add one) like this:
 
@@ -63,9 +63,7 @@ Set `placeholder` to `false` only when the quote is a real review. Delete sample
 
 To change the badge, edit `rating` in `src/data/site.json`:
 
-- `value` — number used to fill the stars (4.8)
-- `linkLabel` — must stay a clear “4.8 on Google” style label
-- `countLabel` — for example `about 19 Google reviews`
+- `linkLabel` — the words on the badge. Keep it free of an unverified star number.
 - `mapsUrl` — the Google Maps link
 
 ## Request form

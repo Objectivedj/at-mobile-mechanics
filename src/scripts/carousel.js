@@ -24,8 +24,18 @@ export function initCarousel(root) {
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
   };
 
-  prev.addEventListener('click', () => track.scrollBy({ left: -distance(), behavior: motion() }));
-  next.addEventListener('click', () => track.scrollBy({ left: distance(), behavior: motion() }));
+  const scrollCards = (direction) => track.scrollBy({ left: direction * distance(), behavior: motion() });
+  prev.addEventListener('click', () => scrollCards(-1));
+  next.addEventListener('click', () => scrollCards(1));
+  track.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      scrollCards(1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      scrollCards(-1);
+    }
+  });
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();

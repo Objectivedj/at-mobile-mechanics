@@ -160,6 +160,9 @@ const serviceOptions = ['Not sure / diagnose', ...site.services.map((service) =>
     </div>
   </div>
 
+  <div class="form-alert" data-submit-error role="alert" hidden>
+    <p>We could not confirm that request was sent. Please try again.</p>
+  </div>
   <div class="form-nav">
     <button class="btn btn-secondary" type="button" data-back hidden>Back</button>
     <button class="btn btn-primary" type="button" data-next hidden>Continue</button>
@@ -169,6 +172,7 @@ const serviceOptions = ['Not sure / diagnose', ...site.services.map((service) =>
     Next you will get a short spam check, then a confirmation page. A confirmation email goes to the address you
     entered, and we can reply directly to you. If it is urgent, call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
   </p>
+  <p class="fine-print">Trouble submitting? Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.</p>
   <div class="form-success" data-local-success hidden>
     <h3 tabindex="-1">Request sent</h3>
     <p>

@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL;
         <Gear size={36} />
         <span><span class="brand-mark">AT</span> Mobile Mechanics</span>
       </a>
-      <p>Mobile auto repair based in Manor, Texas. We come to you in the Austin area.</p>
+      <p>Mobile auto repair based in Manor, Texas. We come to you in surrounding areas.</p>
     </div>
     <div>
       <h2>Contact</h2>
@@ -32,7 +32,7 @@ const base = import.meta.env.BASE_URL;
       <h2>Hours</h2>
       <p>{site.hours}</p>
       <h2>Service area</h2>
-      <p>Manor, Austin, and nearby</p>
+      <p>{site.serviceAreaLabel}</p>
       <p><a href={`${base}#request`}>Request service</a></p>
     </div>
   </div>

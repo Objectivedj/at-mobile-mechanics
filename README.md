@@ -62,9 +62,29 @@ Set `placeholder` to `false` only when the quote is a real review. Delete sample
 
 To change the badge, edit `rating` in `src/data/site.json`:
 
-- `value` — the star fill (4.8). This is visible only. Do not add it to the JSON-LD `aggregateRating`.
-- `linkLabel` — the words on the badge, currently “4.8 on Google”
-- `mapsUrl` — the Google Maps link
+- `mapsUrl` — the Google Maps listing. The badge number comes from `src/data/rating.json`, not from this file.
+
+## Automatic Google rating
+
+A daily job reads the public Google rating and, only when the number or review count changed, updates `src/data/rating.json`. The site shows that number as “4.8 on Google”, and “(N reviews)” when a count is present. If the file is missing or the job fails, the page falls back to 4.8. The number is not added to the structured data as `aggregateRating`.
+
+The workflow is `.github/workflows/update-rating.yml`. It runs every day at 11:00 UTC (about 5–6 AM US Central) and can also be started by hand from the Actions tab. A commit on the default branch does not by itself start the Pages workflow when GitHub’s own token made the commit, so this job calls the Pages workflow after a real change.
+
+Two repository secrets, under **Settings → Secrets and variables → Actions**:
+
+| Secret | Required | What it is |
+| --- | --- | --- |
+| `GOOGLE_PLACES_API_KEY` | Yes, or the job skips | API key for Places API (New) |
+| `PLACE_ID` | No | Google place id. If it is empty, the script searches for “AT Mobile Mechanics Manor TX” and keeps the listing whose Maps link matches this shop. |
+
+If `GOOGLE_PLACES_API_KEY` is not set, the workflow logs that and exits without changing the site.
+
+Create the key in Google Cloud, enable **Places API (New)** on that project, then restrict the key:
+
+- Application restriction: none is fine for GitHub-hosted runners, or restrict by the way you call it. Do not put the key in the repository.
+- API restriction: **Places API (New)** only.
+
+Places API (New) bills a small amount per search or details request. This job makes one request a day. At current public list prices that is well under a dollar a month, and Google’s monthly credit often covers it. Check the current price in the Google Cloud console before you rely on it. The script does not send the key anywhere except Google, and it does not print the key.
 
 ## Request form
 

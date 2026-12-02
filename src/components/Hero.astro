@@ -1,6 +1,10 @@
 ---
 import site from '../data/site.json';
+import ratingFile from '../data/rating.json';
 import HeroArt from './HeroArt.astro';
+import { presentRating } from '../lib/rating-display.js';
+
+const rating = presentRating(ratingFile);
 ---
 
 <section class="hero">
@@ -19,7 +23,7 @@ import HeroArt from './HeroArt.astro';
       <ul class="trust">
         <li>
           <a href={site.rating.mapsUrl} target="_blank" rel="noopener noreferrer">
-            {site.rating.linkLabel}
+            {rating.label}{rating.countLabel ? ` ${rating.countLabel}` : ''}
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
         </li>

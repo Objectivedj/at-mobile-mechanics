@@ -453,11 +453,12 @@ a:hover {
 
 .services-art {
   position: absolute;
-  top: 0.75rem;
-  right: -0.5rem;
-  width: min(16rem, 58vw);
-  height: 10.5rem;
+  top: 0.15rem;
+  right: 0;
+  width: 5.5rem;
+  height: 2.7rem;
   overflow: hidden;
+  opacity: 0.4;
   pointer-events: none;
 }
 
@@ -480,7 +481,8 @@ a:hover {
 }
 
 .services-intro h2 {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.85rem;
+  max-width: calc(100% - 4.5rem);
   color: #fff;
   font-family: var(--font-condensed);
   font-size: clamp(2.6rem, 8vw, 4.75rem);
@@ -1308,6 +1310,7 @@ fieldset[aria-invalid="true"] .choice {
     right: 3%;
     width: min(24rem, 30vw);
     height: 12rem;
+    opacity: 1;
   }
 
   .services-art svg {

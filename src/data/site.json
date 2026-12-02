@@ -37,17 +37,17 @@
     "Flexible"
   ],
   "services": [
-    { "id": "ac", "name": "AC", "summary": "Air conditioning work." },
-    { "id": "diesel", "name": "Diesel", "summary": "Diesel engine work." },
-    { "id": "gas", "name": "Gas", "summary": "Gas engine work." },
-    { "id": "boat", "name": "Boat", "summary": "Boat repair." },
-    { "id": "brakes", "name": "Brakes", "summary": "Brake work." },
-    { "id": "tuning", "name": "Performance Tuning", "summary": "Performance tuning." },
-    { "id": "aftermarket", "name": "Aftermarket Installation", "summary": "Aftermarket installation." },
-    { "id": "diagnostics", "name": "Diagnostics", "summary": "Finding the problem." },
-    { "id": "trailer", "name": "Trailer", "summary": "Trailer repair." },
-    { "id": "rebuilds", "name": "Rebuilds", "summary": "Rebuild work." },
-    { "id": "suspension", "name": "Suspension", "summary": "Suspension work." },
-    { "id": "electrical", "name": "Electrical", "summary": "Electrical work." }
+    { "id": "ac", "name": "AC", "summary": "A/C diagnosis and recharge." },
+    { "id": "diesel", "name": "Diesel", "summary": "Diesel engine service." },
+    { "id": "gas", "name": "Gas", "summary": "Gas engine service." },
+    { "id": "boat", "name": "Boat", "summary": "Boat motor and trailer work." },
+    { "id": "brakes", "name": "Brakes", "summary": "Pads, rotors and brake checks." },
+    { "id": "tuning", "name": "Performance Tuning", "summary": "Performance tuning and upgrades." },
+    { "id": "aftermarket", "name": "Aftermarket Installation", "summary": "Installing aftermarket parts." },
+    { "id": "diagnostics", "name": "Diagnostics", "summary": "Check-engine and no-start diagnosis." },
+    { "id": "trailer", "name": "Trailer", "summary": "Trailer lights, brakes and wiring." },
+    { "id": "rebuilds", "name": "Rebuilds", "summary": "Engine and component rebuilds." },
+    { "id": "suspension", "name": "Suspension", "summary": "Shocks, struts and suspension." },
+    { "id": "electrical", "name": "Electrical", "summary": "Batteries, wiring and electrical." }
   ]
 }

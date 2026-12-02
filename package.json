@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4173",
-    "test": "node --test test/validate.test.js test/jsonld.test.js test/email-uses.test.js",
+    "test": "node --test test/validate.test.js test/jsonld.test.js test/email-uses.test.js test/rating-display.test.js test/update-rating.test.js",
     "test:built": "node --test test/built-html.test.js",
     "test:e2e": "node test/e2e.mjs",
     "assets": "node scripts/render-assets.mjs"

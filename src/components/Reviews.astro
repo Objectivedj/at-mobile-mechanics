@@ -9,11 +9,11 @@ const samples = items.some((item) => item.placeholder);
 const rating = presentRating(ratingFile);
 ---
 
-<section class="section" id="reviews">
+<section class="section" id="reviews" data-sc-act="flow" data-chapter="The listing" data-sc-drift="#12141a">
   <div class="wrap">
     <p class="eyebrow">Reviews</p>
-    <h2>Google reviews</h2>
-    <p class="lede">Listed at {rating.label}. Quotes on this page are still placeholders.</p>
+    <h2 data-sc-cue="0">Google reviews</h2>
+    <p class="lede">The listing shows {rating.label}. The quotes on this page are still placeholders.</p>
     <a class="rating-badge" href={site.rating.mapsUrl} target="_blank" rel="noopener noreferrer">
       <span class="rating-score" aria-hidden="true">{rating.value.toFixed(1)}</span>
       <span class="rating-copy">
@@ -32,9 +32,9 @@ const rating = presentRating(ratingFile);
         <div class="carousel" data-carousel>
           <div class="reviews-toolbar">
             <p class="placeholder-note">
-              {samples
-                ? 'These cards are placeholders, not real reviews. Real quotes can be added later.'
-                : 'Highlights from Google reviews.'}
+                {samples
+                ? 'These cards are standing in for reviews. They are not real quotes. Real ones can be added later.'
+                : 'A few notes from Google reviews.'}
             </p>
             <div class="carousel-controls">
               <button type="button" class="icon-btn" data-carousel-prev aria-label={samples ? 'Previous placeholder cards' : 'Previous reviews'}>
@@ -57,7 +57,7 @@ const rating = presentRating(ratingFile);
                 class:list={['review-card', item.placeholder && 'is-placeholder']}
                 aria-label={item.placeholder ? 'Placeholder review card, not a real customer review' : `Review from ${item.name}`}
               >
-                {item.placeholder && <p class="chip">Placeholder — not a real review</p>}
+                {item.placeholder && <p class="chip">Placeholder. Not a real review.</p>}
                 <blockquote>
                   <p>{item.quote}</p>
                 </blockquote>

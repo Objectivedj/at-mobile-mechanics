@@ -47,7 +47,7 @@ const serviceOptions = [...site.services.map((service) => service.name), 'Other 
     <label class="field">
       <span>Email</span>
       <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" data-field="email" />
-      <p class="hint">We send the confirmation here, and replies go to this address.</p>
+      <p class="hint">The confirmation goes to this address, and so do replies.</p>
       <p class="field-error" id="err-email" data-error="email" hidden></p>
     </label>
     <fieldset class="choices contact" data-field-group="contact">
@@ -119,15 +119,15 @@ const serviceOptions = [...site.services.map((service) => service.name), 'Other 
   </div>
 
   <div class="step" data-step="3">
-    <h3 tabindex="-1" data-step-title><span class="step-kicker">Step 4 of 4</span> Where is the car, and when?</h3>
+    <h3 tabindex="-1" data-step-title><span class="step-kicker">Step 4 of 4</span> Where is the vehicle, and when?</h3>
     <div data-summary-wrap hidden>
-      <p class="hint">Check this before sending. Use Back if something is off.</p>
+      <p class="hint">Read this once before sending. Use Back if something is off.</p>
       <dl class="summary" data-summary></dl>
     </div>
     <label class="field">
       <span>Where should we come?</span>
       <input id="f-address" name="Service address" type="text" autocomplete="street-address" required minlength="6" maxlength="300" placeholder="Address or landmark" data-field="address" />
-      <p class="hint">Home, work, or a place we can find the vehicle.</p>
+      <p class="hint">Home, a job site, or any place we can find the vehicle.</p>
       <p class="field-error" id="err-address" data-error="address" hidden></p>
     </label>
     <fieldset class="choices drive" data-field-group="drivable">
@@ -154,14 +154,14 @@ const serviceOptions = [...site.services.map((service) => service.name), 'Other 
           <option value="">Choose a window</option>
           {site.timeWindows.map((window) => <option value={window}>{window}</option>)}
         </select>
-        <p class="hint">Hours are listed 24/7. This is just when you would like us to come.</p>
+        <p class="hint">We are open 24 hours, 7 days. This is only the window you would like.</p>
         <p class="field-error" id="err-time" data-error="time" hidden></p>
       </label>
     </div>
   </div>
 
   <div class="form-alert" data-submit-error role="alert" hidden>
-    <p>We could not confirm that request was sent. Please try again.</p>
+    <p>We could not confirm the request was sent. Please try again.</p>
   </div>
   <div class="form-nav">
     <button class="btn btn-secondary" type="button" data-back hidden>Back</button>
@@ -169,8 +169,8 @@ const serviceOptions = [...site.services.map((service) => service.name), 'Other 
     <button class="btn btn-primary" type="submit" data-submit>Request Service</button>
   </div>
   <p class="fine-print">
-    Next you will get a short spam check, then a confirmation page. A confirmation email goes to the address you
-    entered, and we can reply directly to you. If it is urgent, call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
+    Next is a short spam check, then a confirmation page. A confirmation email goes to the address you
+    entered, and replies go to that same address. If it is urgent, call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
   </p>
   <p class="fine-print">Trouble submitting? Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.</p>
   <div class="form-success" data-local-success hidden>

@@ -106,7 +106,7 @@ function fillSummary(form) {
     const term = document.createElement('dt');
     term.textContent = label;
     const detail = document.createElement('dd');
-    detail.textContent = String(value || '—').trim() || '—';
+    detail.textContent = String(value || 'Not given').trim() || 'Not given';
     row.append(term, detail);
     list.append(row);
   }
@@ -221,7 +221,7 @@ export function initForm(form) {
     const reply = form.querySelector('[name="_replyto"]');
     const subject = form.querySelector('[name="_subject"]');
     if (reply) reply.value = email;
-    if (subject) subject.value = `New service request from ${name} — AT Mobile Mechanics`;
+    if (subject) subject.value = `New service request from ${name}, AT Mobile Mechanics`;
     const submit = form.querySelector('[data-submit]');
     if (submit) submit.textContent = 'Sending…';
     form.querySelector('[data-submit-error]')?.setAttribute('hidden', '');

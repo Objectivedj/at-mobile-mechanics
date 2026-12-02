@@ -3,23 +3,23 @@
   "items": [
     {
       "placeholder": true,
-      "quote": "Replace this with a real Google review.",
+      "quote": "A real Google review goes here.",
       "name": "Reviewer name",
-      "detail": "Layout sample",
+      "detail": "Not a customer",
       "stars": 5
     },
     {
       "placeholder": true,
-      "quote": "Replace this with another real Google review.",
+      "quote": "A real Google review goes here.",
       "name": "Reviewer name",
-      "detail": "Layout sample",
+      "detail": "Not a customer",
       "stars": 5
     },
     {
       "placeholder": true,
-      "quote": "Replace this with a third real Google review.",
+      "quote": "A real Google review goes here.",
       "name": "Reviewer name",
-      "detail": "Layout sample",
+      "detail": "Not a customer",
       "stars": 5
     }
   ]

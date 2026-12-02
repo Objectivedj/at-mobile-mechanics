@@ -1,5 +1,9 @@
 node_modules/
 dist/
+offline-preview/
+scrollcraft/verify/
+scrollcraft/lab/
+scrollcraft/builds/
 .astro/
 .DS_Store
 test-results/

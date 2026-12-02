@@ -7,13 +7,13 @@ import { presentRating } from '../lib/rating-display.js';
 const rating = presentRating(ratingFile);
 ---
 
-<section class="hero">
+<section class="hero" data-sc-act="flow" data-chapter="Open" data-sc-drift="#12141a">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Mobile mechanic · Austin, Manor & surrounding areas</p>
-      <h1>Skip the tow<br />for most jobs.</h1>
+      <h1 data-sc-cue="0">Skip the tow<br />for most jobs.</h1>
       <p class="lede">
-        AT Mobile Mechanics comes to your vehicle at home, at work, or wherever it stopped. Based in {site.serviceAreaLabel}.
+        AT Mobile Mechanics comes to the vehicle. Home, work, or wherever it stopped. The service area is {site.serviceAreaLabel}.
         Open 24 hours, 7 days.
       </p>
       <div class="cta-row">
@@ -31,7 +31,7 @@ const rating = presentRating(ratingFile);
         <li>{site.serviceAreaLabel}</li>
       </ul>
     </div>
-    <div class="hero-art">
+    <div class="hero-art" data-sc-parallax="-0.12">
       <HeroArt />
     </div>
   </div>

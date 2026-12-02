@@ -4,27 +4,12 @@ import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCall from '../components/StickyCall.astro';
-import outfit600 from '@fontsource/outfit/files/outfit-latin-600-normal.woff2';
-import outfit700 from '@fontsource/outfit/files/outfit-latin-700-normal.woff2';
 import sans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2';
 import sans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2';
 import condensed700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2';
+import { GEAR_PATH } from '../lib/gear-path.js';
 
 const fontCss = `
-@font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 600;
-  font-display: optional;
-  src: url("${outfit600}") format("woff2");
-}
-@font-face {
-  font-family: "Outfit";
-  font-style: normal;
-  font-weight: 700;
-  font-display: optional;
-  src: url("${outfit700}") format("woff2");
-}
 @font-face {
   font-family: "Source Sans 3";
   font-style: normal;
@@ -51,14 +36,6 @@ const fontCss = `
   src: local("Arial Narrow"), local("Liberation Sans Narrow"), local("Arial");
   size-adjust: 88%;
   ascent-override: 92%;
-  descent-override: 22%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Outfit Fallback";
-  src: local("Arial"), local("Liberation Sans"), local("Segoe UI");
-  size-adjust: 103%;
-  ascent-override: 93%;
   descent-override: 22%;
   line-gap-override: 0%;
 }
@@ -91,8 +68,28 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href={outfit600} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={condensed700} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href={`${base}scrollcraft.css`} />
+    <style is:global>
+      :root {
+        --sc-canvas: #12141a;
+        --sc-surface: #16181f;
+        --sc-ink: #f4f1ea;
+        --sc-ink-soft: #d9d3c8;
+        --sc-accent: #8e92e4;
+        --sc-accent-ink: #12141a;
+        --sc-font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
+        --sc-font-text: "Source Sans 3", "Source Sans Fallback", "Segoe UI", sans-serif;
+      }
+      html:not(.sc-ready) [data-sc-cue],
+      html:not(.js) [data-sc-cue],
+      html:not(.js) [data-sc-in],
+      html:not(.js) [data-sc-stagger] > * {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
     <style is:global set:html={fontCss}></style>
     <script is:inline>
       document.documentElement.classList.add('js');
@@ -128,5 +125,59 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     </main>
     <Footer />
     <StickyCall />
+    <div class="sc-grain" aria-hidden="true"></div>
+    <div class="tooth" data-tooth data-sc-verify-state="0" data-sc-verify-hold="false" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="72" height="72">
+        <path fill="#e3c7a4" d={GEAR_PATH}></path>
+        <circle cx="32" cy="32" r="14.5" fill="#171a22" stroke="#8e92e4" stroke-width="1.25"></circle>
+      </svg>
+      <p data-tooth-label>Open</p>
+    </div>
+    <script is:inline src={`${base}scrollcraft.js`}></script>
+    <script is:inline>
+      if (window.ScrollCraft) ScrollCraft.mount(document.body);
+      (function () {
+        var tooth = document.querySelector('[data-tooth]');
+        if (!tooth) return;
+        var svg = tooth.querySelector('svg');
+        var label = tooth.querySelector('[data-tooth-label]');
+        var chapters = document.querySelectorAll('[data-chapter]');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var ticking = false;
+        function frame() {
+          ticking = false;
+          var mid = window.innerHeight * 0.46;
+          var name = chapters[0] ? chapters[0].getAttribute('data-chapter') || '' : '';
+          var index = 0;
+          for (var i = 0; i < chapters.length; i++) {
+            if (chapters[i].getBoundingClientRect().top <= mid) {
+              name = chapters[i].getAttribute('data-chapter') || name;
+              index = i;
+            }
+          }
+          if (label) label.textContent = name;
+          if (reduce.matches) {
+            if (svg) svg.style.transform = 'none';
+            tooth.setAttribute('data-sc-verify-state', 'still:' + name);
+            tooth.setAttribute('data-sc-verify-hold', 'true');
+            return;
+          }
+          var y = window.scrollY || window.pageYOffset || 0;
+          var deg = index * 30 + ((y % 120) / 120) * 12;
+          if (svg) svg.style.transform = 'rotate(' + deg.toFixed(2) + 'deg)';
+          tooth.setAttribute('data-sc-verify-state', String(Math.round(deg * 10) / 10));
+          tooth.setAttribute('data-sc-verify-hold', 'false');
+        }
+        function queue() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(frame);
+        }
+        frame();
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        if (reduce.addEventListener) reduce.addEventListener('change', queue);
+      })();
+    </script>
   </body>
 </html>

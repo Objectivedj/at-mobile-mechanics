@@ -1,6 +1,6 @@
 /* Brand colors. Charcoal base, tan gears, periwinkle lines.
    If you edit these, keep body text light enough to read on the dark backgrounds.
-   Outfit and Source Sans 3 are loaded with font-display: optional in the page head. */
+   Barlow Condensed and Source Sans 3 are loaded with font-display: optional in the page head. */
 :root {
   --bg: #12141a;
   --bg-band: #181b23;
@@ -17,7 +17,7 @@
   --font-condensed: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
   --line: rgba(197, 208, 255, 0.28);
   --danger: #ffd8d8;
-  --font-display: "Outfit", "Outfit Fallback", "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
   --font-body: "Source Sans 3", "Source Sans Fallback", "Segoe UI", sans-serif;
   --max: 72rem;
   --radius: 1.05rem;
@@ -68,15 +68,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
 h1 {
   margin: 0.35rem 0 0.85rem;
-  font-size: clamp(2.45rem, 7vw, 4.5rem);
+  font-size: clamp(2.35rem, 6vw, 3.7rem);
 }
 
 h2 {
@@ -446,49 +446,47 @@ a:hover {
 
 .services-stage {
   position: relative;
-  overflow: hidden;
   background: #12141a;
   padding: 4.25rem 0 4.5rem;
 }
 
+.services-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 1.25rem;
+  align-items: start;
+}
+
+.services-intro {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 40rem;
+  margin-bottom: 0;
+}
+
 .services-art {
-  position: absolute;
-  top: 0.15rem;
-  right: 0;
-  width: 5.5rem;
-  height: 2.7rem;
-  overflow: hidden;
-  opacity: 0.4;
+  grid-column: 1;
+  grid-row: 1;
+  width: 4.5rem;
+  height: 4.5rem;
   pointer-events: none;
 }
 
 .services-art svg {
   display: block;
-  width: 145%;
+  width: 100%;
   height: auto;
-  margin-top: -18%;
-  margin-left: -8%;
-}
-
-.services-layout {
-  position: relative;
-  z-index: 1;
-}
-
-.services-intro {
-  max-width: 40rem;
-  margin-bottom: 1.5rem;
 }
 
 .services-intro h2 {
   margin: 0 0 0.85rem;
-  max-width: calc(100% - 4.5rem);
+  max-width: none;
   color: #fff;
   font-family: var(--font-condensed);
-  font-size: clamp(2.6rem, 8vw, 4.75rem);
+  font-size: clamp(3.1rem, 12vw, 6.5rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 0.9;
+  letter-spacing: 0.08em;
+  line-height: 0.88;
   text-transform: uppercase;
 }
 
@@ -499,6 +497,8 @@ a:hover {
 }
 
 .service-tiles {
+  grid-column: 1 / -1;
+  grid-row: 3;
   display: grid;
   gap: 0.75rem;
   margin: 0;
@@ -1305,21 +1305,39 @@ fieldset[aria-invalid="true"] .choice {
     padding: 6rem 0;
   }
 
-  .services-art {
-    top: 2rem;
-    right: 3%;
-    width: min(24rem, 30vw);
-    height: 12rem;
-    opacity: 1;
+  .services-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.7fr);
+    align-items: center;
   }
 
-  .services-art svg {
-    width: 150%;
-    margin-top: -22%;
+  .services-intro {
+    grid-column: 1;
+    grid-row: 1;
   }
 
   .service-tiles {
-    grid-template-columns: repeat(3, 1fr);
+    grid-row: 2;
+  }
+
+  .services-intro p {
+    max-width: 36rem;
+  }
+
+  .services-art {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(22rem, 100%);
+    height: auto;
+    justify-self: end;
+  }
+
+  .service-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-tile h3 {
+    font-size: clamp(1.02rem, 1.15vw, 1.45rem);
+    white-space: nowrap;
   }
 
   .carousel-track {
@@ -1329,7 +1347,7 @@ fieldset[aria-invalid="true"] .choice {
 
 @media (min-width: 1200px) {
   .service-tiles {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1406,4 +1424,57 @@ fieldset[aria-invalid="true"] .choice {
 ::selection {
   background: var(--tan);
   color: var(--ink-on-tan);
+}
+
+.services-intro {
+  min-width: 0;
+}
+
+.brand svg,
+.sticky-call svg,
+.facebook-icon,
+.success-mark svg {
+  display: inline-block;
+  max-width: none;
+}
+
+.tooth {
+  position: fixed;
+  z-index: 30;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  width: 4.5rem;
+  pointer-events: none;
+  color: var(--peri-text);
+}
+
+.tooth svg {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  transform-origin: 50% 50%;
+}
+
+.tooth p {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 959px) {
+  .tooth,
+  .sc-grain {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooth svg {
+    transform: none !important;
+  }
 }

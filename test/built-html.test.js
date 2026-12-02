@@ -77,7 +77,11 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.match(html, /aria-label="Customer reviews"/);
   assert.match(html, /aria-controls="site-nav-panel"/);
   assert.match(html, /Placeholder — not a real review/);
-  assert.match(html, /Not sure \/ diagnose/);
+  assert.match(html, /Other \/ not sure/);
+  for (const name of ['AC', 'Diesel', 'Gas', 'Boat', 'Brakes', 'Performance Tuning', 'Aftermarket Installation', 'Diagnostics', 'Trailer', 'Rebuilds', 'Suspension', 'Electrical']) {
+    assert.match(html, new RegExp(`>${name}<`));
+  }
+  assert.equal(html.includes('Oil change'), false);
   assert.ok((html.match(/tel:\+15123607874/g) || []).length >= 4);
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];

@@ -33,11 +33,10 @@ The headline is in `src/components/Hero.astro`. Colors are the variables at the 
 
 In `src/data/site.json`, the `services` list is both the grid on the page and the checkboxes on the request form. Each item has:
 
-- `id` — picks the icon. Known ids: `diagnostics`, `oil`, `battery`, `brakes`, `electrical`, `ac`, `steering`, `transmission`, `exhaust`, `filters`. Any other id gets a wrench.
-- `name` — the label customers see
-- `summary` — the one-line description
+- `name` — the label customers see. The current names match the business card, in this order: AC, Diesel, Gas, Boat, Brakes, Performance Tuning, Aftermarket Installation, Diagnostics, Trailer, Rebuilds, Suspension, Electrical.
+- `summary` — one short line. Keep it general.
 
-The form also always offers **Not sure / diagnose**. That option is added in `src/components/RequestForm.astro`, not in the services list.
+The form also always offers **Other / not sure**. That option is added in `src/components/RequestForm.astro`, not in the services list.
 
 Do not add prices, a license number, a street address, or “years in business” unless those are real and you want them public. This site was built without those facts.
 

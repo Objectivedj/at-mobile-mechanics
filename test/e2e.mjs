@@ -71,6 +71,8 @@ try {
   if (!(await page.locator('.sticky-call').isVisible())) throw new Error('Sticky call missing at 375px');
   await page.screenshot({ path: path.join(shots, 'mobile-hero.png') });
   await page.screenshot({ path: path.join(shots, 'mobile-full.png'), fullPage: true });
+  await page.locator('#services').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(shots, 'mobile-services.png') });
 
   await page.keyboard.press('Tab');
   const skipFocused = await page.evaluate(() => document.activeElement?.classList.contains('skip-link'));
@@ -146,7 +148,7 @@ function assertPayload(hit) {
   for (const [key, value] of must) {
     if (params.get(key) !== value) throw new Error(`${key} was ${params.get(key)}`);
   }
-  if (!services.includes('Oil change') || !services.includes('Brakes')) {
+  if (!services.includes('AC') || !services.includes('Brakes')) {
     throw new Error(`Services were ${services.join(', ')}`);
   }
   if (params.get('_honey')) throw new Error('Honeypot was not empty');
@@ -176,7 +178,7 @@ async function fillForm(page) {
   await page.locator('#f-mileage').fill('90000');
   await page.locator('#f-vin').fill('1HGCM82633A004352');
   await page.locator('[data-request-form] [data-next]').click();
-  await page.locator('input[name="Services"][value="Oil change"]').check();
+  await page.locator('input[name="Services"][value="AC"]').check();
   await page.locator('input[name="Services"][value="Brakes"]').check();
   await page.locator('#f-problem').fill('The car pulls to the right and the oil is overdue.');
   await page.locator('[data-request-form] [data-next]').click();

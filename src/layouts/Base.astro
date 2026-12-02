@@ -8,6 +8,7 @@ import outfit600 from '@fontsource/outfit/files/outfit-latin-600-normal.woff2';
 import outfit700 from '@fontsource/outfit/files/outfit-latin-700-normal.woff2';
 import sans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2';
 import sans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2';
+import condensed700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2';
 
 const fontCss = `
 @font-face {
@@ -37,6 +38,21 @@ const fontCss = `
   font-weight: 600;
   font-display: optional;
   src: url("${sans600}") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url("${condensed700}") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  src: local("Arial Narrow"), local("Liberation Sans Narrow"), local("Arial");
+  size-adjust: 88%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Outfit Fallback";

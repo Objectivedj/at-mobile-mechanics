@@ -1,23 +1,40 @@
 ---
 import site from '../data/site.json';
-import { serviceIcon } from '../lib/icons.js';
+import { GEAR_PATH } from '../lib/gear-path.js';
 ---
 
-<section class="section band" id="services">
-  <div class="wrap">
-    <p class="eyebrow">Services</p>
-    <h2>What we can take care of</h2>
-    <p class="lede">Tell us the job, or describe what the vehicle is doing. If you are not sure, ask for diagnostics.</p>
-    <div class="service-grid">
+<section class="services-stage" id="services">
+  <div class="services-art" aria-hidden="true">
+    <svg viewBox="0 0 640 640" fill="none">
+      <g opacity="0.55" transform="translate(78 96) scale(1.35) translate(-32 -32)">
+        <path d={GEAR_PATH} stroke="#6B6FD8" stroke-width="1.35"></path>
+      </g>
+      <g opacity="0.4" transform="translate(545 150) scale(1.05) translate(-32 -32)">
+        <path d={GEAR_PATH} stroke="#8E92E4" stroke-width="1.2"></path>
+      </g>
+      <g opacity="0.28" transform="translate(500 500) scale(0.85) translate(-32 -32)">
+        <path d={GEAR_PATH} stroke="#6B6FD8" stroke-width="1.15"></path>
+      </g>
+      <g transform="translate(330 330) scale(5.15) translate(-32 -32)">
+        <path d={GEAR_PATH} stroke="#f7f4ee" stroke-width="1.05"></path>
+        <circle cx="32" cy="32" r="19.2" stroke="#6B6FD8" stroke-width="1.7"></circle>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap services-layout">
+    <div class="services-intro">
+      <h2>Services</h2>
+      <p>Tell us the job, or what it is doing. If you are not sure, choose Other / not sure on the form.</p>
+    </div>
+    <ul class="service-tiles">
       {
         site.services.map((service) => (
-          <article class="service-card">
-            <div class="service-icon" set:html={serviceIcon(service.id)} />
+          <li class="service-tile">
             <h3>{service.name}</h3>
             <p>{service.summary}</p>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>

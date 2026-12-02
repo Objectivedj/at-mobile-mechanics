@@ -97,7 +97,7 @@ export function validateAll(values, ctx) {
   if (vin && !VIN.test(vin)) fail('vin', 'A VIN is 17 letters and numbers, or leave it blank.');
 
   const services = Array.isArray(values.services) ? values.services.map((item) => trim(item)).filter(Boolean) : [];
-  if (services.length === 0) fail('services', 'Pick at least one service, or choose Not sure / diagnose.');
+  if (services.length === 0) fail('services', 'Pick at least one service, or choose Other / not sure.');
 
   if (trim(values.problem).length < 12) {
     fail('problem', 'Tell us a bit more about what the vehicle is doing.');

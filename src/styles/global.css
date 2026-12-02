@@ -11,7 +11,10 @@
   --tan: #e3c7a4;
   --tan-deep: #d7b48a;
   --ink-on-tan: #1a140c;
-  --peri: #c5d0ff;
+  --peri: #c5c7f5;
+  --peri-card: #6b6fd8;
+  --peri-text: #8e92e4;
+  --font-condensed: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
   --line: rgba(197, 208, 255, 0.28);
   --danger: #ffd8d8;
   --font-display: "Outfit", "Outfit Fallback", "Segoe UI", sans-serif;
@@ -441,13 +444,91 @@ a:hover {
   margin-inline: auto;
 }
 
-.service-grid {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1.6rem;
+.services-stage {
+  position: relative;
+  overflow: hidden;
+  background: #12141a;
+  padding: 4.25rem 0 4.5rem;
 }
 
-.service-card,
+.services-art {
+  position: absolute;
+  top: 0.75rem;
+  right: -0.5rem;
+  width: min(16rem, 58vw);
+  height: 10.5rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.services-art svg {
+  display: block;
+  width: 145%;
+  height: auto;
+  margin-top: -18%;
+  margin-left: -8%;
+}
+
+.services-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.services-intro {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
+.services-intro h2 {
+  margin: 0 0 0.65rem;
+  color: #fff;
+  font-family: var(--font-condensed);
+  font-size: clamp(2.6rem, 8vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.services-intro p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--muted);
+}
+
+.service-tiles {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-tile {
+  min-height: 44px;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid var(--peri-card);
+  border-radius: 0.9rem;
+  background: #16181f;
+}
+
+.service-tile h3 {
+  margin: 0;
+  color: var(--peri-text);
+  font-family: var(--font-condensed);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.service-tile p {
+  margin: 0.28rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
 .step,
 .review-card,
 .area-card,
@@ -457,34 +538,11 @@ a:hover {
   border-radius: var(--radius);
 }
 
-.service-card {
-  padding: 1.2rem 1.15rem 1.3rem;
-}
-
-.service-card:hover,
 .rating-badge:hover,
 .review-card:hover {
   border-color: rgba(227, 199, 164, 0.7);
 }
 
-.service-icon {
-  width: 2.75rem;
-  height: 2.75rem;
-  display: grid;
-  place-items: center;
-  margin-bottom: 0.9rem;
-  border-radius: 0.8rem;
-  color: var(--peri);
-  background: rgba(197, 208, 255, 0.08);
-  border: 1px solid var(--line);
-}
-
-.service-icon svg {
-  width: 1.45rem;
-  height: 1.45rem;
-}
-
-.service-card p,
 .step p,
 .area-card dd {
   margin: 0;
@@ -1126,7 +1184,7 @@ fieldset[aria-invalid="true"] .choice {
     width: auto;
   }
 
-  .service-grid {
+  .service-tiles {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1241,12 +1299,34 @@ fieldset[aria-invalid="true"] .choice {
 }
 
 @media (min-width: 1000px) {
-  .service-grid {
+  .services-stage {
+    padding: 6rem 0;
+  }
+
+  .services-art {
+    top: 2rem;
+    right: 3%;
+    width: min(24rem, 30vw);
+    height: 12rem;
+  }
+
+  .services-art svg {
+    width: 150%;
+    margin-top: -22%;
+  }
+
+  .service-tiles {
     grid-template-columns: repeat(3, 1fr);
   }
 
   .carousel-track {
     grid-auto-columns: calc((100% - 1.8rem) / 3);
+  }
+}
+
+@media (min-width: 1200px) {
+  .service-tiles {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

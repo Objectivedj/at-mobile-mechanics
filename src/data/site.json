@@ -37,55 +37,17 @@
     "Flexible"
   ],
   "services": [
-    {
-      "id": "diagnostics",
-      "name": "Engine diagnostics",
-      "summary": "Track down why the car is acting up."
-    },
-    {
-      "id": "oil",
-      "name": "Oil change",
-      "summary": "Oil and filter service at your location."
-    },
-    {
-      "id": "battery",
-      "name": "Battery",
-      "summary": "Testing and battery replacement."
-    },
-    {
-      "id": "brakes",
-      "name": "Brakes",
-      "summary": "Inspection and brake repair."
-    },
-    {
-      "id": "electrical",
-      "name": "Electrical",
-      "summary": "Starting, charging, lights, and other electrical faults."
-    },
-    {
-      "id": "ac",
-      "name": "A/C",
-      "summary": "Cooling problems diagnosed and repaired where the car sits."
-    },
-    {
-      "id": "steering",
-      "name": "Steering & suspension",
-      "summary": "Pulls, clunks, shakes, and worn steering or suspension parts."
-    },
-    {
-      "id": "transmission",
-      "name": "Transmission",
-      "summary": "Shifting problems and transmission service."
-    },
-    {
-      "id": "exhaust",
-      "name": "Exhaust",
-      "summary": "Leaks, noise, and exhaust repairs."
-    },
-    {
-      "id": "filters",
-      "name": "Air & cabin filter replacement",
-      "summary": "Engine air filter and cabin filter."
-    }
+    { "id": "ac", "name": "AC", "summary": "Air conditioning work." },
+    { "id": "diesel", "name": "Diesel", "summary": "Diesel engine work." },
+    { "id": "gas", "name": "Gas", "summary": "Gas engine work." },
+    { "id": "boat", "name": "Boat", "summary": "Boat repair." },
+    { "id": "brakes", "name": "Brakes", "summary": "Brake work." },
+    { "id": "tuning", "name": "Performance Tuning", "summary": "Performance tuning." },
+    { "id": "aftermarket", "name": "Aftermarket Installation", "summary": "Aftermarket installation." },
+    { "id": "diagnostics", "name": "Diagnostics", "summary": "Finding the problem." },
+    { "id": "trailer", "name": "Trailer", "summary": "Trailer repair." },
+    { "id": "rebuilds", "name": "Rebuilds", "summary": "Rebuild work." },
+    { "id": "suspension", "name": "Suspension", "summary": "Suspension work." },
+    { "id": "electrical", "name": "Electrical", "summary": "Electrical work." }
   ]
 }

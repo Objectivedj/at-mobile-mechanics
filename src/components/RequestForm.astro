@@ -3,7 +3,7 @@ import site from '../data/site.json';
 
 const action = `https://formsubmit.co/${site.form.recipient}`;
 const thanksUrl = new URL('thanks/', site.siteUrl).href;
-const serviceOptions = ['Not sure / diagnose', ...site.services.map((service) => service.name)];
+const serviceOptions = [...site.services.map((service) => service.name), 'Other / not sure'];
 ---
 
 <form
@@ -103,7 +103,7 @@ const serviceOptions = ['Not sure / diagnose', ...site.services.map((service) =>
       <legend>Service needed</legend>
       {
         serviceOptions.map((name, index) => (
-          <label class:list={['choice', index === 0 && 'wide']}>
+          <label class:list={['choice', index === serviceOptions.length - 1 && 'wide']}>
             <input type="checkbox" name="Services" value={name} data-field="services" />
             <span>{name}</span>
           </label>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/outfit/latin-600.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/outfit/latin-500.css" />
+    <style>
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        display: grid;
+        grid-template-columns: 460px 1fr;
+        align-items: center;
+        background:
+          radial-gradient(500px 320px at 18% 50%, rgba(227, 199, 164, 0.18), transparent 60%),
+          radial-gradient(700px 300px at 100% 0%, rgba(197, 208, 255, 0.18), transparent 55%),
+          #12141a;
+        color: #f4f1ea;
+        font-family: Outfit, "Liberation Sans", sans-serif;
+      }
+      .art { display: grid; place-items: center; }
+      svg { width: 340px; height: 340px; }
+      .copy { padding: 48px 72px 48px 12px; }
+      .kicker {
+        margin: 0 0 18px;
+        color: #c5d0ff;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      h1 { margin: 0; font-size: 68px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 600; }
+      p { margin: 22px 0 0; color: #d9d3c8; font-size: 28px; line-height: 1.35; }
+      .phone { margin-top: 28px; color: #e3c7a4; font-size: 32px; font-weight: 650; }
+    </style>
+  </head>
+  <body>
+    <div class="art">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#e3c7a4" d="M32.2 8.5L35.4 2.2L39.8 3.0L40.4 10.1L44.0 11.8L49.9 7.9L53.2 10.8L50.3 17.2L52.5 20.5L59.5 20.1L61.0 24.2L55.2 28.3L55.5 32.2L61.8 35.4L61.0 39.8L53.9 40.4L52.2 44.0L56.1 49.9L53.2 53.2L46.8 50.3L43.5 52.5L43.9 59.5L39.8 61.0L35.7 55.2L31.8 55.5L28.6 61.8L24.2 61.0L23.6 53.9L20.0 52.2L14.1 56.1L10.8 53.2L13.7 46.8L11.5 43.5L4.5 43.9L3.0 39.8L8.8 35.7L8.5 31.8L2.2 28.6L3.0 24.2L10.1 23.6L11.8 20.0L7.9 14.1L10.8 10.8L17.2 13.7L20.5 11.5L20.1 4.5L24.2 3.0L28.3 8.8Z"/>
+        <circle cx="32" cy="32" r="14.5" fill="#171a22" stroke="#c5d0ff" stroke-width="1.2"/>
+        <text x="32" y="37.5" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="13" font-weight="700" fill="#e8edff">AT</text>
+      </svg>
+    </div>
+    <div class="copy">
+      <p class="kicker">AT Mobile Mechanics</p>
+      <h1>Skip the tow<br>for most jobs.</h1>
+      <p>Mobile mechanic · Austin, Manor<br>&amp; surrounding areas</p>
+      <p class="phone">(512) 360-7874</p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+import site from '../data/site.json';
+import Gear from './Gear.astro';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const home = path === base;
+const to = (id) => (home ? `#${id}` : `${base}#${id}`);
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={base}>
+      <Gear size={40} />
+      <span class="brand-name"><span class="brand-mark">AT</span> Mobile Mechanics</span>
+    </a>
+    <details class="nav-menu">
+      <summary class="menu-toggle" aria-controls="site-nav-panel">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </summary>
+      <nav id="site-nav-panel" class="nav" aria-label="On this page">
+        <a href={to('services')}>Services</a>
+        <a href={to('how-it-works')}>How it works</a>
+        <a href={to('area')}>Area</a>
+        <a href={to('reviews')}>Reviews</a>
+        <a class="nav-cta" href={to('request')}>Request</a>
+      </nav>
+    </details>
+    <a class="header-call" href={`tel:${site.phoneTel}`} aria-label={`Call ${site.phoneDisplay}`}>
+      <span class="call-short">Call</span>
+      <span class="call-full">Call {site.phoneDisplay}</span>
+    </a>
+  </div>
+</header>
+
+<script is:inline>
+  const menu = document.querySelector('.nav-menu');
+  const toggle = menu?.querySelector('summary');
+  if (menu && toggle) {
+    const sync = () => {
+      const open = menu.open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    sync();
+    menu.addEventListener('toggle', sync);
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.open = false;
+      });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        toggle.focus();
+      }
+    });
+  }
+</script>

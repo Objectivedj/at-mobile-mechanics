@@ -1,0 +1,26 @@
+{
+  "_note": "PLACEHOLDERS ONLY. These quotes are not real customer reviews. Do not publish them as if a customer wrote them. Replace each item with a real Google review before treating it as a testimonial: paste the quote, set name to the name shown on Google, set stars to a number from 1 to 5, and set placeholder to false. Delete sample cards you do not need. Never invent a quote and attach it to a real person. The Google badge text is edited in site.json under rating.linkLabel.",
+  "items": [
+    {
+      "placeholder": true,
+      "quote": "Replace this with a real Google review.",
+      "name": "Reviewer name",
+      "detail": "Layout sample",
+      "stars": 5
+    },
+    {
+      "placeholder": true,
+      "quote": "Replace this with another real Google review.",
+      "name": "Reviewer name",
+      "detail": "Layout sample",
+      "stars": 5
+    },
+    {
+      "placeholder": true,
+      "quote": "Replace this with a third real Google review.",
+      "name": "Reviewer name",
+      "detail": "Layout sample",
+      "stars": 5
+    }
+  ]
+}

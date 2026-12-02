@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+import ratingFile from '../data/rating.json';
+import HeroArt from './HeroArt.astro';
+import { presentRating } from '../lib/rating-display.js';
+
+const rating = presentRating(ratingFile);
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Mobile mechanic · Austin, Manor & surrounding areas</p>
+      <h1>Skip the tow<br />for most jobs.</h1>
+      <p class="lede">
+        AT Mobile Mechanics comes to your vehicle at home, at work, or wherever it stopped. Based in {site.serviceAreaLabel}.
+        Open 24 hours, 7 days.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request">Request Service</a>
+        <a class="btn btn-secondary" href={`tel:${site.phoneTel}`}>Call Now</a>
+      </div>
+      <ul class="trust">
+        <li>
+          <a href={site.rating.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {rating.label}{rating.countLabel ? ` ${rating.countLabel}` : ''}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>Open 24/7</li>
+        <li>{site.serviceAreaLabel}</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <HeroArt />
+    </div>
+  </div>
+</section>

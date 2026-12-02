@@ -1,0 +1,53 @@
+{
+  "_readme": "Public contact details live in the fields below (name, phone, email, socials, hours, city). Request-form deliveries go ONLY to form.recipient. See the README to switch that inbox at handoff. Do not put a street address, prices, license numbers, or years in business in this file unless they are real and you want them public.",
+  "name": "AT Mobile Mechanics",
+  "description": "Mobile mechanic in Austin, Manor & surrounding areas. Diagnostics, brakes, batteries, oil changes, and more. We come to you. Open 24/7. Call (512) 360-7874.",
+  "phoneDisplay": "(512) 360-7874",
+  "phoneTel": "+15123607874",
+  "email": "atmobilemechanics259@gmail.com",
+  "socials": {
+    "facebook": "https://www.facebook.com/",
+    "_todo": "Replace socials.facebook with the real Facebook page URL when the page exists. Do not add the generic facebook.com link to schema.org sameAs."
+  },
+  "city": "Manor",
+  "region": "TX",
+  "country": "US",
+  "hours": "Open 24 hours, 7 days",
+  "serviceAreaLabel": "Austin, Manor & surrounding areas",
+  "siteUrl": "https://objectivedj.github.io/at-mobile-mechanics/",
+  "rating": {
+    "value": 4.8,
+    "linkLabel": "4.8 on Google",
+    "mapsUrl": "https://www.google.com/maps/place/AT+Mobile+Mechanics/@30.3347544,-97.608087,15z/data=!4m6!3m5!1s0x8644bd1595e219eb:0x2a71676d2d059e02!8m2!3d30.3347544!4d-97.608087!16s%2Fg%2F11zgmmfk4p"
+  },
+  "form": {
+    "provider": "formsubmit",
+    "recipient": "nero.industries.it@gmail.com",
+    "subject": "New service request — AT Mobile Mechanics",
+    "autoresponse": "Thanks for requesting service from AT Mobile Mechanics. We received your request and will follow up by phone, text, or email. If you need help sooner, call (512) 360-7874."
+  },
+  "contactMethods": ["Phone call", "Text", "Email"],
+  "drivableOptions": ["Yes", "No", "Not sure"],
+  "timeWindows": [
+    "As soon as possible",
+    "Morning (about 8am–12pm)",
+    "Afternoon (about 12pm–5pm)",
+    "Evening (about 5pm–9pm)",
+    "Overnight",
+    "Flexible"
+  ],
+  "services": [
+    { "id": "ac", "name": "AC", "summary": "A/C diagnosis and recharge." },
+    { "id": "diesel", "name": "Diesel", "summary": "Diesel engine service." },
+    { "id": "gas", "name": "Gas", "summary": "Gas engine service." },
+    { "id": "boat", "name": "Boat", "summary": "Boat motor and trailer work." },
+    { "id": "brakes", "name": "Brakes", "summary": "Pads, rotors and brake checks." },
+    { "id": "tuning", "name": "Performance Tuning", "summary": "Performance tuning and upgrades." },
+    { "id": "aftermarket", "name": "Aftermarket Installation", "summary": "Installing aftermarket parts." },
+    { "id": "diagnostics", "name": "Diagnostics", "summary": "Check-engine and no-start diagnosis." },
+    { "id": "trailer", "name": "Trailer", "summary": "Trailer lights, brakes and wiring." },
+    { "id": "rebuilds", "name": "Rebuilds", "summary": "Engine and component rebuilds." },
+    { "id": "suspension", "name": "Suspension", "summary": "Shocks, struts and suspension." },
+    { "id": "electrical", "name": "Electrical", "summary": "Batteries, wiring and electrical." }
+  ]
+}

@@ -44,7 +44,7 @@ Do not add prices, a license number, a street address, or “years in business�
 
 Open `src/data/reviews.json`.
 
-The cards shipped with the site are **placeholders**. They are not real customer quotes. The page says so. The Google badge says “4.8 on Google” and links to a Google Maps search for “AT Mobile Mechanics Manor TX”. That rating is **not** copied into the structured data, and there is no review count there.
+The cards shipped with the site are **placeholders**. They are not real customer quotes. The page says so. The Google badge says “4.8 on Google” and links to the shop’s Google Maps listing (`rating.mapsUrl` in `src/data/site.json`). That rating is **not** copied into the structured data, and there is no review count there. The listing URL is also the only `sameAs` link.
 
 To add a real review, edit an item (or add one) like this:
 

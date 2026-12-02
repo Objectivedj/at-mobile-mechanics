@@ -61,6 +61,7 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /favicon\.svg/);
   assert.match(html, /4\.8 on Google/);
+  assert.match(html, /11zgmmfk4p/);
   assert.equal(html.includes('about 19'), false);
   assert.equal(html.includes('Rated highly on Google'), false);
   assert.match(html, /Austin, Manor &(?:amp;)? surrounding areas/);
@@ -89,8 +90,9 @@ test('homepage markup, form endpoint, and structured data', () => {
   const ld = JSON.parse(blocks[0][1]);
   assert.equal(JSON.stringify(ld).includes('aggregateRating'), false);
   assert.equal(JSON.stringify(ld).includes('streetAddress'), false);
-  assert.equal(JSON.stringify(ld).includes('sameAs'), false);
+  assert.equal(JSON.stringify(ld).includes('"geo"'), false);
   assert.equal(JSON.stringify(ld).includes('4.8'), false);
+  assert.deepEqual(ld.sameAs, [site.rating.mapsUrl]);
   assert.equal(JSON.stringify(ld).includes('aggregateRating'), false);
   assert.deepEqual(
     ld.areaServed.map((place) => place.name),

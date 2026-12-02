@@ -51,7 +51,10 @@ const to = (id) => (home ? `#${id}` : `${base}#${id}`);
       });
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') menu.open = false;
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        toggle.focus();
+      }
     });
   }
 </script>

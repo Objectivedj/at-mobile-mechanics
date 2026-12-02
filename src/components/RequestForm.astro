@@ -22,7 +22,7 @@ const serviceOptions = ['Not sure / diagnose', ...site.services.map((service) =>
   <input type="hidden" name="_autoresponse" value={site.form.autoresponse} />
   <input type="hidden" name="_replyto" value="" />
   <input type="hidden" name="_next" value={thanksUrl} />
-  <p class="hp">
+  <p class="hp" aria-hidden="true" tabindex="-1" autocomplete="off">
     <label>
       Company website
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" value="" />

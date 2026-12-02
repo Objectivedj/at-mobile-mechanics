@@ -39,7 +39,7 @@ test('structured data keeps contact facts and omits rating, reviews, street, and
   assert.equal(json.includes(site.rating.mapsUrl), false);
   assert.deepEqual(
     ld.areaServed.map((place) => place.name),
-    ['Manor', 'Austin'],
+    ['Austin', 'Manor'],
   );
   assert.ok(ld.areaServed.every((place) => place.containedInPlace.name === 'Texas'));
   assert.equal(ld.hasOfferCatalog.itemListElement.length, site.services.length);

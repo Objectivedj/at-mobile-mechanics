@@ -1,6 +1,6 @@
 // LocalBusiness / AutoRepair facts only.
 // Do not add aggregateRating, review, streetAddress, postalCode, geo, or sameAs.
-// Do not add aggregateRating or a review count. areaServed is Manor, TX and Austin, TX.
+// Do not add aggregateRating or a review count. areaServed is Austin, TX then Manor, TX.
 export function buildJsonLd(site) {
   const url = site.siteUrl;
   return {
@@ -22,12 +22,12 @@ export function buildJsonLd(site) {
     areaServed: [
       {
         '@type': 'City',
-        name: 'Manor',
+        name: 'Austin',
         containedInPlace: { '@type': 'State', name: 'Texas' },
       },
       {
         '@type': 'City',
-        name: 'Austin',
+        name: 'Manor',
         containedInPlace: { '@type': 'State', name: 'Texas' },
       },
     ],

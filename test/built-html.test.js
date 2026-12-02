@@ -63,7 +63,8 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.match(html, /4\.8 on Google/);
   assert.equal(html.includes('about 19'), false);
   assert.equal(html.includes('Rated highly on Google'), false);
-  assert.match(html, /Manor, Austin &(?:amp;)? surrounding areas/);
+  assert.match(html, /Austin, Manor &(?:amp;)? surrounding areas/);
+  assert.equal(/Manor, Austin/.test(html), false);
   assert.match(html, /href="https:\/\/www\.facebook\.com\/"/);
   assert.match(html, /Skip the tow<br>for most jobs/);
   assert.match(html, /Most repairs done on site/);
@@ -89,7 +90,7 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.equal(JSON.stringify(ld).includes('aggregateRating'), false);
   assert.deepEqual(
     ld.areaServed.map((place) => place.name),
-    ['Manor', 'Austin'],
+    ['Austin', 'Manor'],
   );
   for (const offer of ld.hasOfferCatalog.itemListElement) {
     assert.equal(Object.hasOwn(offer.itemOffered, 'description'), false);

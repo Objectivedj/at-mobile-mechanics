@@ -1,7 +1,7 @@
 {
   "_readme": "Public contact details live in the fields below (name, phone, email, socials, hours, city). Request-form deliveries go ONLY to form.recipient. See the README to switch that inbox at handoff. Do not put a street address, prices, license numbers, or years in business in this file unless they are real and you want them public.",
   "name": "AT Mobile Mechanics",
-  "description": "Mobile mechanic in Manor, Austin & surrounding areas. Diagnostics, brakes, batteries, oil changes, and more. We come to you. Open 24/7. Call (512) 360-7874.",
+  "description": "Mobile mechanic in Austin, Manor & surrounding areas. Diagnostics, brakes, batteries, oil changes, and more. We come to you. Open 24/7. Call (512) 360-7874.",
   "phoneDisplay": "(512) 360-7874",
   "phoneTel": "+15123607874",
   "email": "atmobilemechanics259@gmail.com",
@@ -13,7 +13,7 @@
   "region": "TX",
   "country": "US",
   "hours": "Open 24 hours, 7 days",
-  "serviceAreaLabel": "Manor, Austin & surrounding areas",
+  "serviceAreaLabel": "Austin, Manor & surrounding areas",
   "siteUrl": "https://objectivedj.github.io/at-mobile-mechanics/",
   "rating": {
     "value": 4.8,

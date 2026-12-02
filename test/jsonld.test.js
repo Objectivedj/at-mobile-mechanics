@@ -34,11 +34,14 @@ test('structured data keeps contact facts and omits rating, reviews, street, and
     assert.equal(json.includes(banned), false, banned);
   }
   assert.equal(json.includes('4.8'), false);
-  assert.equal(json.includes('Austin'), false);
+  assert.equal(json.includes('aggregateRating'), false);
   assert.equal(json.includes('facebook'), false);
   assert.equal(json.includes(site.rating.mapsUrl), false);
-  assert.equal(ld.areaServed.name, 'Manor');
-  assert.equal(ld.areaServed.containedInPlace.name, 'Texas');
+  assert.deepEqual(
+    ld.areaServed.map((place) => place.name),
+    ['Manor', 'Austin'],
+  );
+  assert.ok(ld.areaServed.every((place) => place.containedInPlace.name === 'Texas'));
   assert.equal(ld.hasOfferCatalog.itemListElement.length, site.services.length);
   for (const offer of ld.hasOfferCatalog.itemListElement) {
     assert.equal(Object.hasOwn(offer.itemOffered, 'description'), false);

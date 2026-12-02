@@ -60,11 +60,11 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.match(html, /property="og:image"/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /favicon\.svg/);
-  assert.match(html, /Rated highly on Google/);
-  assert.equal(html.includes('4.8 on Google'), false);
+  assert.match(html, /4\.8 on Google/);
   assert.equal(html.includes('about 19'), false);
-  assert.equal(html.includes('Austin'), false);
-  assert.match(html, /Manor, TX and surrounding areas/);
+  assert.equal(html.includes('Rated highly on Google'), false);
+  assert.match(html, /Manor, Austin &(?:amp;)? surrounding areas/);
+  assert.match(html, /href="https:\/\/www\.facebook\.com\/"/);
   assert.match(html, /Skip the tow<br>for most jobs/);
   assert.match(html, /Most repairs done on site/);
   assert.match(html, /Trouble submitting\? Call <a href="tel:\+15123607874">\(512\) 360-7874<\/a>/);
@@ -86,9 +86,11 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.equal(JSON.stringify(ld).includes('streetAddress'), false);
   assert.equal(JSON.stringify(ld).includes('sameAs'), false);
   assert.equal(JSON.stringify(ld).includes('4.8'), false);
-  assert.equal(JSON.stringify(ld).includes('Austin'), false);
-  assert.equal(ld.areaServed.name, 'Manor');
-  assert.equal(ld.areaServed.containedInPlace.name, 'Texas');
+  assert.equal(JSON.stringify(ld).includes('aggregateRating'), false);
+  assert.deepEqual(
+    ld.areaServed.map((place) => place.name),
+    ['Manor', 'Austin'],
+  );
   for (const offer of ld.hasOfferCatalog.itemListElement) {
     assert.equal(Object.hasOwn(offer.itemOffered, 'description'), false);
     assert.ok(offer.itemOffered.name);

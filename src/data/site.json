@@ -1,23 +1,23 @@
 {
-  "_readme": "Public contact details live in the fields below (name, phone, email, facebook, hours, city). Request-form deliveries go ONLY to form.recipient. See the README to switch that inbox at handoff. Do not put a street address, prices, license numbers, or years in business in this file unless they are real and you want them public.",
+  "_readme": "Public contact details live in the fields below (name, phone, email, socials, hours, city). Request-form deliveries go ONLY to form.recipient. See the README to switch that inbox at handoff. Do not put a street address, prices, license numbers, or years in business in this file unless they are real and you want them public.",
   "name": "AT Mobile Mechanics",
-  "description": "Mobile mechanic in Manor, TX and surrounding areas. Diagnostics, brakes, batteries, oil changes, and more. We come to you. Open 24/7. Call (512) 360-7874.",
+  "description": "Mobile mechanic in Manor, Austin & surrounding areas. Diagnostics, brakes, batteries, oil changes, and more. We come to you. Open 24/7. Call (512) 360-7874.",
   "phoneDisplay": "(512) 360-7874",
   "phoneTel": "+15123607874",
   "email": "atmobilemechanics259@gmail.com",
-  "facebook": {
-    "handle": "@AT Mobile Mechanics",
-    "url": "https://www.facebook.com/search/top?q=AT%20Mobile%20Mechanics",
-    "_todo": "TODO: the real Facebook page URL is still needed. The url above is only a Facebook search for the business name, not the page itself. Replace url with the exact page link when you have it. Do not add this search URL to schema.org sameAs."
+  "socials": {
+    "facebook": "https://www.facebook.com/",
+    "_todo": "Replace socials.facebook with the real Facebook page URL when the page exists. Do not add the generic facebook.com link to schema.org sameAs."
   },
   "city": "Manor",
   "region": "TX",
   "country": "US",
   "hours": "Open 24 hours, 7 days",
-  "serviceAreaLabel": "Manor, TX and surrounding areas",
+  "serviceAreaLabel": "Manor, Austin & surrounding areas",
   "siteUrl": "https://objectivedj.github.io/at-mobile-mechanics/",
   "rating": {
-    "linkLabel": "Rated highly on Google",
+    "value": 4.8,
+    "linkLabel": "4.8 on Google",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=AT%20Mobile%20Mechanics%20Manor%20TX"
   },
   "form": {

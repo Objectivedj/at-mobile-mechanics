@@ -4,16 +4,22 @@ import reviews from '../data/reviews.json';
 
 const items = reviews.items ?? [];
 const samples = items.some((item) => item.placeholder);
+const starFill = Math.max(0, Math.min(100, (Number(site.rating.value) / 5) * 100));
 ---
 
 <section class="section" id="reviews">
   <div class="wrap">
     <p class="eyebrow">Reviews</p>
     <h2>Google reviews</h2>
-    <p class="lede">The Google listing is linked below. Quotes on this page are still placeholders.</p>
+    <p class="lede">Listed at 4.8 on Google. Quotes on this page are still placeholders.</p>
     <a class="rating-badge" href={site.rating.mapsUrl} target="_blank" rel="noopener noreferrer">
+      <span class="rating-score" aria-hidden="true">{site.rating.value}</span>
       <span class="rating-copy">
         <span class="rating-title">{site.rating.linkLabel}</span>
+        <span class="starbar" aria-hidden="true">
+          <span class="starbar-base">★★★★★</span>
+          <span class="starbar-fill" style={`width: ${starFill}%`}>★★★★★</span>
+        </span>
         <span class="rating-go">Open the Google Maps listing<span class="sr-only"> (opens in a new tab)</span></span>
       </span>
     </a>

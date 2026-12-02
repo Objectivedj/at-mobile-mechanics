@@ -19,13 +19,13 @@ Open `src/data/site.json`.
 | Phone number customers see | `phoneDisplay` |
 | Click-to-call number | `phoneTel` (digits only, starting with `+1`, no spaces) |
 | Email shown on the site | `email` |
-| Facebook link | `facebook.url` and `facebook.handle` |
+| Facebook link | `socials.facebook` |
 | Hours line | `hours` |
 | City shown as the home base | `city` |
 
 `phoneDisplay` and `phoneTel` must describe the same number. Example: `(512) 360-7874` and `+15123607874`.
 
-**TODO: the real Facebook page URL is still needed.** The link on the site is only a Facebook search for “AT Mobile Mechanics”, not the business page. Replace `facebook.url` in `src/data/site.json` with the exact page URL when you have it. `facebook._todo` repeats that reminder. Do not add the search link to schema.org `sameAs`.
+The footer Facebook link currently goes to the generic homepage, `https://www.facebook.com/`, because a business page may not exist yet. When the page is ready, replace `socials.facebook` in `src/data/site.json` with that URL. Do not add the generic facebook.com link to schema.org `sameAs`.
 
 The headline is in `src/components/Hero.astro`. Colors are the variables at the top of `src/styles/global.css`.
 
@@ -45,7 +45,7 @@ Do not add prices, a license number, a street address, or “years in business�
 
 Open `src/data/reviews.json`.
 
-The cards shipped with the site are **placeholders**. They are not real customer quotes. The page says so. The Google badge says “Rated highly on Google” and links to a Google Maps search for “AT Mobile Mechanics Manor TX”. It does not show a star number. The rating is **not** included in the structured data.
+The cards shipped with the site are **placeholders**. They are not real customer quotes. The page says so. The Google badge says “4.8 on Google” and links to a Google Maps search for “AT Mobile Mechanics Manor TX”. That rating is **not** copied into the structured data, and there is no review count there.
 
 To add a real review, edit an item (or add one) like this:
 
@@ -63,7 +63,8 @@ Set `placeholder` to `false` only when the quote is a real review. Delete sample
 
 To change the badge, edit `rating` in `src/data/site.json`:
 
-- `linkLabel` — the words on the badge. Keep it free of an unverified star number.
+- `value` — the star fill (4.8). This is visible only. Do not add it to the JSON-LD `aggregateRating`.
+- `linkLabel` — the words on the badge, currently “4.8 on Google”
 - `mapsUrl` — the Google Maps link
 
 ## Request form

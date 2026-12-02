@@ -1,6 +1,6 @@
 // LocalBusiness / AutoRepair facts only.
 // Do not add aggregateRating, review, streetAddress, postalCode, geo, or sameAs.
-// Do not add a star rating. areaServed is Manor, TX only.
+// Do not add aggregateRating or a review count. areaServed is Manor, TX and Austin, TX.
 export function buildJsonLd(site) {
   const url = site.siteUrl;
   return {
@@ -19,14 +19,18 @@ export function buildJsonLd(site) {
       addressRegion: site.region,
       addressCountry: site.country,
     },
-    areaServed: {
-      '@type': 'City',
-      name: 'Manor',
-      containedInPlace: {
-        '@type': 'State',
-        name: 'Texas',
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Manor',
+        containedInPlace: { '@type': 'State', name: 'Texas' },
       },
-    },
+      {
+        '@type': 'City',
+        name: 'Austin',
+        containedInPlace: { '@type': 'State', name: 'Texas' },
+      },
+    ],
     openingHours: 'Mo-Su 00:00-23:59',
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',

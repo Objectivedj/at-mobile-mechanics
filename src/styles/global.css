@@ -1027,6 +1027,13 @@ fieldset[aria-invalid="true"] .choice {
 .contact-list a {
   text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
+  gap: 0.45rem;
+}
+
+.facebook-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
 }
 
 .legal {

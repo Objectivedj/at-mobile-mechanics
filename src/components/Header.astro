@@ -1,0 +1,29 @@
+---
+import site from '../data/site.json';
+import Gear from './Gear.astro';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const home = path === base;
+const to = (id) => (home ? `#${id}` : `${base}#${id}`);
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={base}>
+      <Gear size={40} />
+      <span><span class="brand-mark">AT</span> Mobile Mechanics</span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href={to('services')}>Services</a>
+      <a href={to('how-it-works')}>How it works</a>
+      <a href={to('area')}>Area</a>
+      <a href={to('reviews')}>Reviews</a>
+      <a class="nav-cta" href={to('request')}>Request</a>
+    </nav>
+    <a class="header-call" href={`tel:${site.phoneTel}`} aria-label={`Call ${site.phoneDisplay}`}>
+      <span class="call-short">Call</span>
+      <span class="call-full">Call {site.phoneDisplay}</span>
+    </a>
+  </div>
+</header>

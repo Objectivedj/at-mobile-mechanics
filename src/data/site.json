@@ -1,0 +1,92 @@
+{
+  "_readme": "Public contact details live in the fields below (name, phone, email, facebook, hours, city). Request-form deliveries go ONLY to form.recipient. See the README to switch that inbox at handoff. Do not put a street address, prices, license numbers, or years in business in this file unless they are real and you want them public.",
+  "name": "AT Mobile Mechanics",
+  "description": "Mobile mechanic in Manor, TX. We come to you in the Austin area for diagnostics, brakes, batteries, oil changes, and more. Open 24/7. Call (512) 360-7874.",
+  "phoneDisplay": "(512) 360-7874",
+  "phoneTel": "+15123607874",
+  "email": "atmobilemechanics259@gmail.com",
+  "facebook": {
+    "handle": "@AT Mobile Mechanics",
+    "url": "https://www.facebook.com/search/top?q=AT%20Mobile%20Mechanics",
+    "_todo": "Replace url with the exact Facebook page URL when you have it. Do not add the search link to schema.org sameAs."
+  },
+  "city": "Manor",
+  "region": "TX",
+  "country": "US",
+  "hours": "Open 24 hours, 7 days",
+  "siteUrl": "https://objectivedj.github.io/at-mobile-mechanics/",
+  "rating": {
+    "value": 4.8,
+    "linkLabel": "4.8 on Google",
+    "countLabel": "about 19 Google reviews",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=AT%20Mobile%20Mechanics%20Manor%20TX"
+  },
+  "form": {
+    "provider": "formsubmit",
+    "recipient": "nero.industries.it@gmail.com",
+    "subject": "New service request — AT Mobile Mechanics",
+    "autoresponse": "Thanks for requesting service from AT Mobile Mechanics. We received your request and will follow up by phone, text, or email. If you need help sooner, call (512) 360-7874."
+  },
+  "contactMethods": ["Phone call", "Text", "Email"],
+  "drivableOptions": ["Yes", "No", "Not sure"],
+  "timeWindows": [
+    "As soon as possible",
+    "Morning (about 8am–12pm)",
+    "Afternoon (about 12pm–5pm)",
+    "Evening (about 5pm–9pm)",
+    "Overnight",
+    "Flexible"
+  ],
+  "services": [
+    {
+      "id": "diagnostics",
+      "name": "Engine diagnostics",
+      "summary": "Track down why the car is acting up."
+    },
+    {
+      "id": "oil",
+      "name": "Oil change",
+      "summary": "Oil and filter service at your location."
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "summary": "Testing and battery replacement."
+    },
+    {
+      "id": "brakes",
+      "name": "Brakes",
+      "summary": "Inspection and brake repair."
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical",
+      "summary": "Starting, charging, lights, and other electrical faults."
+    },
+    {
+      "id": "ac",
+      "name": "A/C",
+      "summary": "Cooling problems diagnosed and repaired where the car sits."
+    },
+    {
+      "id": "steering",
+      "name": "Steering & suspension",
+      "summary": "Pulls, clunks, shakes, and worn steering or suspension parts."
+    },
+    {
+      "id": "transmission",
+      "name": "Transmission",
+      "summary": "Shifting problems and transmission service."
+    },
+    {
+      "id": "exhaust",
+      "name": "Exhaust",
+      "summary": "Leaks, noise, and exhaust repairs."
+    },
+    {
+      "id": "filters",
+      "name": "Air & cabin filter replacement",
+      "summary": "Engine air filter and cabin filter."
+    }
+  ]
+}

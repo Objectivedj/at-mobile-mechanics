@@ -1,0 +1,34 @@
+---
+import site from '../data/site.json';
+import HeroArt from './HeroArt.astro';
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Mobile mechanic · Manor, TX</p>
+      <h1>Don't tow it.<br />We'll come to you.</h1>
+      <p class="lede">
+        AT Mobile Mechanics works on your vehicle at home, at work, or wherever it stopped. Based in Manor,
+        serving the Austin area. Open 24 hours, 7 days.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#request">Request Service</a>
+        <a class="btn btn-secondary" href={`tel:${site.phoneTel}`}>Call Now</a>
+      </div>
+      <ul class="trust">
+        <li>
+          <a href={site.rating.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {site.rating.linkLabel}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>Open 24/7</li>
+        <li>Manor · Austin area</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <HeroArt />
+    </div>
+  </div>
+</section>

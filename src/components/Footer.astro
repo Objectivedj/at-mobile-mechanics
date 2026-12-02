@@ -1,0 +1,40 @@
+---
+import site from '../data/site.json';
+import Gear from './Gear.astro';
+
+const year = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
+---
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href={base}>
+        <Gear size={36} />
+        <span><span class="brand-mark">AT</span> Mobile Mechanics</span>
+      </a>
+      <p>Mobile auto repair based in Manor, Texas. We come to you in the Austin area.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>
+          <a href={site.facebook.url} target="_blank" rel="noopener noreferrer">
+            Facebook · {site.facebook.handle}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <p>{site.hours}</p>
+      <h2>Service area</h2>
+      <p>Manor, Austin, and nearby</p>
+      <p><a href={`${base}#request`}>Request service</a></p>
+    </div>
+  </div>
+  <p class="legal">© {year} AT Mobile Mechanics. Manor, Texas.</p>
+</footer>

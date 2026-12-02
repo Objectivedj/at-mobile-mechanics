@@ -1,0 +1,23 @@
+---
+import site from '../data/site.json';
+import { serviceIcon } from '../lib/icons.js';
+---
+
+<section class="section band" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2>What we can take care of</h2>
+    <p class="lede">Tell us the job, or describe what the vehicle is doing. If you are not sure, ask for diagnostics.</p>
+    <div class="service-grid">
+      {
+        site.services.map((service) => (
+          <article class="service-card">
+            <div class="service-icon" set:html={serviceIcon(service.id)} />
+            <h3>{service.name}</h3>
+            <p>{service.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

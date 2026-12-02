@@ -1,0 +1,183 @@
+---
+import site from '../data/site.json';
+
+const action = `https://formsubmit.co/${site.form.recipient}`;
+const thanksUrl = new URL('thanks/', site.siteUrl).href;
+const serviceOptions = ['Not sure / diagnose', ...site.services.map((service) => service.name)];
+---
+
+<form
+  class="request-form"
+  data-request-form
+  action={action}
+  method="POST"
+  accept-charset="UTF-8"
+  aria-labelledby="request-title"
+  data-contact-methods={JSON.stringify(site.contactMethods)}
+  data-drivable-options={JSON.stringify(site.drivableOptions)}
+  data-time-windows={JSON.stringify(site.timeWindows)}
+>
+  <input type="hidden" name="_subject" value={site.form.subject} />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_autoresponse" value={site.form.autoresponse} />
+  <input type="hidden" name="_replyto" value="" />
+  <input type="hidden" name="_next" value={thanksUrl} />
+  <p class="hp">
+    <label>
+      Company website
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" value="" />
+    </label>
+  </p>
+
+  <div class="progress" aria-hidden="true"><span data-progress style="width: 25%"></span></div>
+  <div class="form-alert" data-alert role="alert" tabindex="-1" hidden></div>
+
+  <div class="step is-active" data-step="0">
+    <h3 tabindex="-1" data-step-title><span class="step-kicker">Step 1 of 4</span> How can we reach you?</h3>
+    <label class="field">
+      <span>Name</span>
+      <input id="f-name" name="Name" type="text" autocomplete="name" required minlength="2" maxlength="80" data-field="name" />
+      <p class="field-error" id="err-name" data-error="name" hidden></p>
+    </label>
+    <label class="field">
+      <span>Phone</span>
+      <input id="f-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" data-field="phone" />
+      <p class="field-error" id="err-phone" data-error="phone" hidden></p>
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" data-field="email" />
+      <p class="hint">We send the confirmation here, and replies go to this address.</p>
+      <p class="field-error" id="err-email" data-error="email" hidden></p>
+    </label>
+    <fieldset class="choices contact" data-field-group="contact">
+      <legend>Preferred contact</legend>
+      {
+        site.contactMethods.map((method, index) => (
+          <label class="choice">
+            <input type="radio" name="Preferred contact" value={method} required={index === 0} data-field="contact" />
+            <span>{method}</span>
+          </label>
+        ))
+      }
+      <p class="field-error" id="err-contact" data-error="contact" hidden></p>
+    </fieldset>
+  </div>
+
+  <div class="step" data-step="1">
+    <h3 tabindex="-1" data-step-title><span class="step-kicker">Step 2 of 4</span> Which vehicle is it?</h3>
+    <div class="field-row cols-3">
+      <label class="field">
+        <span>Year</span>
+        <input id="f-year" name="Vehicle year" type="text" inputmode="numeric" required maxlength="4" pattern="[0-9]{4}" placeholder="2016" data-field="year" />
+        <p class="field-error" id="err-year" data-error="year" hidden></p>
+      </label>
+      <label class="field">
+        <span>Make</span>
+        <input id="f-make" name="Vehicle make" type="text" required maxlength="40" placeholder="Toyota" data-field="make" />
+        <p class="field-error" id="err-make" data-error="make" hidden></p>
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <input id="f-model" name="Vehicle model" type="text" required maxlength="40" placeholder="Camry" data-field="model" />
+        <p class="field-error" id="err-model" data-error="model" hidden></p>
+      </label>
+    </div>
+    <div class="field-row cols-2">
+      <label class="field">
+        <span>Mileage <span class="optional">optional</span></span>
+        <input id="f-mileage" name="Mileage" type="text" inputmode="numeric" maxlength="12" placeholder="Optional" data-field="mileage" />
+        <p class="field-error" id="err-mileage" data-error="mileage" hidden></p>
+      </label>
+      <label class="field">
+        <span>VIN <span class="optional">optional</span></span>
+        <input id="f-vin" name="VIN" type="text" maxlength="17" autocapitalize="characters" spellcheck="false" placeholder="Optional" data-field="vin" />
+        <p class="field-error" id="err-vin" data-error="vin" hidden></p>
+      </label>
+    </div>
+  </div>
+
+  <div class="step" data-step="2">
+    <h3 tabindex="-1" data-step-title><span class="step-kicker">Step 3 of 4</span> What do you need done?</h3>
+    <fieldset class="choices multi" data-field-group="services">
+      <legend>Service needed</legend>
+      {
+        serviceOptions.map((name, index) => (
+          <label class:list={['choice', index === 0 && 'wide']}>
+            <input type="checkbox" name="Services" value={name} data-field="services" />
+            <span>{name}</span>
+          </label>
+        ))
+      }
+      <p class="field-error" id="err-services" data-error="services" hidden></p>
+    </fieldset>
+    <label class="field">
+      <span>What is the vehicle doing?</span>
+      <textarea id="f-problem" name="Problem" required minlength="12" maxlength="2000" rows="5" data-field="problem" placeholder="Example: it cranks slowly and the battery light is on."></textarea>
+      <p class="field-error" id="err-problem" data-error="problem" hidden></p>
+    </label>
+  </div>
+
+  <div class="step" data-step="3">
+    <h3 tabindex="-1" data-step-title><span class="step-kicker">Step 4 of 4</span> Where is the car, and when?</h3>
+    <div data-summary-wrap hidden>
+      <p class="hint">Check this before sending. Use Back if something is off.</p>
+      <dl class="summary" data-summary></dl>
+    </div>
+    <label class="field">
+      <span>Where should we come?</span>
+      <input id="f-address" name="Service address" type="text" autocomplete="street-address" required minlength="6" maxlength="300" placeholder="Address or landmark" data-field="address" />
+      <p class="hint">Home, work, or a place we can find the vehicle.</p>
+      <p class="field-error" id="err-address" data-error="address" hidden></p>
+    </label>
+    <fieldset class="choices drive" data-field-group="drivable">
+      <legend>Does it drive?</legend>
+      {
+        site.drivableOptions.map((option, index) => (
+          <label class="choice">
+            <input type="radio" name="Drivable" value={option} required={index === 0} data-field="drivable" />
+            <span>{option}</span>
+          </label>
+        ))
+      }
+      <p class="field-error" id="err-drivable" data-error="drivable" hidden></p>
+    </fieldset>
+    <div class="field-row cols-2">
+      <label class="field">
+        <span>Preferred date</span>
+        <input id="f-date" name="Preferred date" type="date" required data-field="date" />
+        <p class="field-error" id="err-date" data-error="date" hidden></p>
+      </label>
+      <label class="field">
+        <span>Time window</span>
+        <select id="f-time" name="Time window" required data-field="time">
+          <option value="">Choose a window</option>
+          {site.timeWindows.map((window) => <option value={window}>{window}</option>)}
+        </select>
+        <p class="hint">Hours are listed 24/7. This is just when you would like us to come.</p>
+        <p class="field-error" id="err-time" data-error="time" hidden></p>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-nav">
+    <button class="btn btn-secondary" type="button" data-back hidden>Back</button>
+    <button class="btn btn-primary" type="button" data-next hidden>Continue</button>
+    <button class="btn btn-primary" type="submit" data-submit>Request Service</button>
+  </div>
+  <p class="fine-print">
+    Next you will get a short spam check, then a confirmation page. A confirmation email goes to the address you
+    entered, and we can reply directly to you. If it is urgent, call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
+  </p>
+  <div class="form-success" data-local-success hidden>
+    <h3 tabindex="-1">Request sent</h3>
+    <p>
+      If you still need us, call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>.
+    </p>
+  </div>
+</form>
+
+<script>
+  import { initForm } from '../scripts/form.js';
+  initForm(document.querySelector('[data-request-form]'));
+</script>

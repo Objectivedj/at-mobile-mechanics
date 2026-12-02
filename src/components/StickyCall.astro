@@ -1,0 +1,15 @@
+---
+import site from '../data/site.json';
+---
+
+<a class="sticky-call" href={`tel:${site.phoneTel}`}>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      d="M6.2 3.5h3.2l1.4 3.6-2.1 1.3a12 12 0 0 0 5.9 5.9l1.3-2.1 3.6 1.4v3.2a1.8 1.8 0 0 1-2 1.8A16.2 16.2 0 0 1 4.4 5.5a1.8 1.8 0 0 1 1.8-2z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linejoin="round"></path>
+  </svg>
+  Call {site.phoneDisplay}
+</a>

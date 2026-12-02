@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import Reviews from '../components/Reviews.astro';
+import RequestForm from '../components/RequestForm.astro';
+import site from '../data/site.json';
+import { buildJsonLd } from '../lib/jsonld.js';
+
+const title = 'AT Mobile Mechanics | Mobile auto repair in Manor & Austin, TX';
+---
+
+<Base title={title} description={site.description} canonical={site.siteUrl} jsonLd={buildJsonLd(site)}>
+  <Hero />
+  <Services />
+  <HowItWorks />
+  <ServiceArea />
+  <Reviews />
+  <section class="section band" id="request">
+    <div class="wrap request-grid">
+      <div>
+        <p class="eyebrow">Request</p>
+        <h2 id="request-title">Request service</h2>
+        <p class="lede">
+          Send the vehicle, the problem, and where it is parked. We will follow up by phone, text, or email.
+        </p>
+        <ul class="check-list">
+          <li>We come to the vehicle.</li>
+          <li>{site.hours}.</li>
+          <li>
+            Urgent? Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+            {' '}or email <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </li>
+        </ul>
+      </div>
+      <RequestForm />
+    </div>
+  </section>
+</Base>

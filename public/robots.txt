@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://objectivedj.github.io/at-mobile-mechanics/sitemap.xml

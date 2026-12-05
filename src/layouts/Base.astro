@@ -7,8 +7,6 @@ import StickyCall from '../components/StickyCall.astro';
 import sans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2';
 import sans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2';
 import condensed700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2';
-import { GEAR_PATH } from '../lib/gear-path.js';
-
 const fontCss = `
 @font-face {
   font-family: "Source Sans 3";
@@ -73,12 +71,12 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <link rel="stylesheet" href={`${base}scrollcraft.css`} />
     <style is:global>
       :root {
-        --sc-canvas: #12141a;
-        --sc-surface: #16181f;
-        --sc-ink: #f4f1ea;
-        --sc-ink-soft: #d9d3c8;
-        --sc-accent: #8e92e4;
-        --sc-accent-ink: #12141a;
+        --sc-canvas: #060808;
+        --sc-surface: #101618;
+        --sc-ink: #f3f7f8;
+        --sc-ink-soft: #c9d4d6;
+        --sc-accent: #79b6ff;
+        --sc-accent-ink: #060808;
         --sc-font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
         --sc-font-text: "Source Sans 3", "Source Sans Fallback", "Segoe UI", sans-serif;
       }
@@ -97,7 +95,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#12141a" />
+    <meta name="theme-color" content="#060808" />
     <meta name="format-detection" content="telephone=no" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -127,10 +125,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <StickyCall />
     <div class="sc-grain" aria-hidden="true"></div>
     <div class="tooth" data-tooth data-sc-verify-state="0" data-sc-verify-hold="false" aria-hidden="true">
-      <svg viewBox="0 0 64 64" width="72" height="72">
-        <path fill="#e3c7a4" d={GEAR_PATH}></path>
-        <circle cx="32" cy="32" r="14.5" fill="#171a22" stroke="#8e92e4" stroke-width="1.25"></circle>
-      </svg>
+      <img src={`${base}favicon.svg`} alt="" width="72" height="72" />
       <p data-tooth-label>Open</p>
     </div>
     <script is:inline src={`${base}scrollcraft.js`}></script>
@@ -139,7 +134,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
       (function () {
         var tooth = document.querySelector('[data-tooth]');
         if (!tooth) return;
-        var svg = tooth.querySelector('svg');
+        var svg = tooth.querySelector('img');
         var label = tooth.querySelector('[data-tooth-label]');
         var chapters = document.querySelectorAll('[data-chapter]');
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');

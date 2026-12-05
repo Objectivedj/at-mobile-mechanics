@@ -1,20 +1,19 @@
 ---
 import site from '../data/site.json';
-import { GEAR_PATH } from '../lib/gear-path.js';
+
+const base = import.meta.env.BASE_URL;
 ---
 
-<section class="services-stage" id="services" data-sc-act="flow" data-chapter="The card" data-sc-drift="#101218">
+<section class="services-stage" id="services" data-sc-act="flow" data-chapter="The card" data-sc-drift="#060808">
   <div class="wrap services-layout">
+    <div class="services-art" aria-hidden="true">
+      <img src={`${base}gear-frame.svg`} alt="" width="1000" height="1000" />
+    </div>
+    <div class="services-copy">
     <div class="services-intro">
       <p class="eyebrow">From the card</p>
       <h2 data-sc-cue="0">Services</h2>
       <p>Tell us the job, or what the vehicle is doing. If you are not sure which line it is, choose Other / not sure on the form.</p>
-    </div>
-    <div class="services-art" data-sc-reveal="iris" data-sc-reveal-at="0 0.45" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <path d={GEAR_PATH} stroke="#f7f4ee" stroke-width="1.15"></path>
-        <circle cx="32" cy="32" r="18.5" stroke="#6B6FD8" stroke-width="1.6"></circle>
-      </svg>
     </div>
     <ul class="service-tiles">
       {
@@ -26,5 +25,6 @@ import { GEAR_PATH } from '../lib/gear-path.js';
         ))
       }
     </ul>
+    </div>
   </div>
 </section>

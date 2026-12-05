@@ -158,7 +158,7 @@ function assertPayload(hit) {
   if (!(params.get('_subject') || '').includes('Test Customer')) throw new Error('Subject missing customer name');
   if (params.get('Mileage') !== '90000') throw new Error(`Mileage was ${params.get('Mileage')}`);
   if (params.get('VIN') !== '1HGCM82633A004352') throw new Error(`VIN was ${params.get('VIN')}`);
-  if (params.get('Time window') !== 'Morning (about 8am–12pm)') {
+  if (params.get('Time window') !== 'Morning (about 8am to 12pm)') {
     throw new Error(`Time window was ${params.get('Time window')}`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(params.get('Preferred date') || '')) {

@@ -30,7 +30,7 @@ function valid(overrides = {}) {
     address: 'Driveway in Manor, TX',
     drivable: 'Yes',
     date: '2026-12-03',
-    time: 'Morning (about 8am–12pm)',
+    time: 'Morning (about 8am to 12pm)',
     ...overrides,
   };
 }

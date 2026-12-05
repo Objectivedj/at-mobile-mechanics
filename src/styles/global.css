@@ -1,23 +1,23 @@
 /* Brand colors. Charcoal base, tan gears, periwinkle lines.
    If you edit these, keep body text light enough to read on the dark backgrounds.
-   Outfit and Source Sans 3 are loaded with font-display: optional in the page head. */
+   Barlow Condensed and Source Sans 3 are loaded with font-display: optional in the page head. */
 :root {
-  --bg: #12141a;
-  --bg-band: #181b23;
-  --bg-card: #222633;
-  --bg-footer: #0e1014;
-  --ink: #f4f1ea;
-  --muted: #d9d3c8;
-  --tan: #e3c7a4;
-  --tan-deep: #d7b48a;
-  --ink-on-tan: #1a140c;
-  --peri: #c5c7f5;
-  --peri-card: #6b6fd8;
-  --peri-text: #8e92e4;
+  --bg: #060808;
+  --bg-band: #0a1011;
+  --bg-card: #101618;
+  --bg-footer: #040606;
+  --ink: #f3f7f8;
+  --muted: #c9d4d6;
+  --tan: #2b55ff;
+  --tan-deep: #1d3fd4;
+  --ink-on-tan: #ffffff;
+  --peri: #79b6ff;
+  --peri-card: #2b55ff;
+  --peri-text: #79b6ff;
   --font-condensed: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
-  --line: rgba(197, 208, 255, 0.28);
+  --line: rgba(43, 85, 255, 0.45);
   --danger: #ffd8d8;
-  --font-display: "Outfit", "Outfit Fallback", "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", sans-serif;
   --font-body: "Source Sans 3", "Source Sans Fallback", "Segoe UI", sans-serif;
   --max: 72rem;
   --radius: 1.05rem;
@@ -38,10 +38,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(900px 420px at 100% -10%, rgba(197, 208, 255, 0.14), transparent 55%),
-    radial-gradient(700px 380px at -10% 20%, rgba(227, 199, 164, 0.08), transparent 50%),
-    var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -68,15 +65,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
 h1 {
   margin: 0.35rem 0 0.85rem;
-  font-size: clamp(2.45rem, 7vw, 4.5rem);
+  font-size: clamp(2.35rem, 6vw, 3.7rem);
 }
 
 h2 {
@@ -204,7 +201,7 @@ a:hover {
 }
 
 .btn-primary:hover {
-  background: #ecd4b6;
+  background: #3d64ff;
   color: var(--ink-on-tan);
 }
 
@@ -219,7 +216,7 @@ a:hover {
 }
 
 .btn-secondary:hover {
-  background: rgba(197, 208, 255, 0.1);
+  background: rgba(43, 85, 255, 0.16);
   color: var(--ink);
 }
 
@@ -279,7 +276,16 @@ a:hover {
 }
 
 .brand-mark {
-  color: var(--tan);
+  color: var(--peri);
+}
+
+.brand-mark-img {
+  display: block;
+  width: auto;
+  height: 52px;
+  min-width: 42px;
+  max-width: none;
+  flex: none;
 }
 
 .nav-menu {
@@ -370,7 +376,7 @@ a:hover {
 }
 
 .nav a.nav-cta {
-  color: var(--tan);
+  color: var(--peri);
 }
 
 .header-call {
@@ -390,7 +396,7 @@ a:hover {
 }
 
 .header-call:hover {
-  background: #ecd4b6;
+  background: #3d64ff;
   color: var(--ink-on-tan);
 }
 
@@ -447,48 +453,45 @@ a:hover {
 .services-stage {
   position: relative;
   overflow: hidden;
-  background: #12141a;
+  background: #060808;
   padding: 4.25rem 0 4.5rem;
 }
 
-.services-art {
-  position: absolute;
-  top: 0.15rem;
-  right: 0;
-  width: 5.5rem;
-  height: 2.7rem;
-  overflow: hidden;
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.services-art svg {
-  display: block;
-  width: 145%;
-  height: auto;
-  margin-top: -18%;
-  margin-left: -8%;
-}
-
 .services-layout {
+  position: relative;
+}
+
+.services-copy {
   position: relative;
   z-index: 1;
 }
 
 .services-intro {
   max-width: 40rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.services-art {
+  width: min(18rem, 78vw);
+  margin: 0 auto 1rem;
+  pointer-events: none;
+}
+
+.services-art img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .services-intro h2 {
   margin: 0 0 0.85rem;
-  max-width: calc(100% - 4.5rem);
+  max-width: none;
   color: #fff;
   font-family: var(--font-condensed);
-  font-size: clamp(2.6rem, 8vw, 4.75rem);
+  font-size: clamp(3.1rem, 12vw, 6.5rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 0.9;
+  letter-spacing: 0.08em;
+  line-height: 0.88;
   text-transform: uppercase;
 }
 
@@ -511,7 +514,7 @@ a:hover {
   padding: 0.85rem 1rem 0.95rem;
   border: 1px solid var(--peri-card);
   border-radius: 0.9rem;
-  background: #16181f;
+  background: #060808;
 }
 
 .service-tile h3 {
@@ -542,7 +545,7 @@ a:hover {
 
 .rating-badge:hover,
 .review-card:hover {
-  border-color: rgba(227, 199, 164, 0.7);
+  border-color: rgba(43, 85, 255, 0.7);
 }
 
 .step p,
@@ -566,7 +569,7 @@ a:hover {
 .step-num,
 .step-kicker {
   margin: 0;
-  color: var(--tan);
+  color: var(--peri);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
@@ -631,7 +634,7 @@ a:hover {
   font-size: 3rem;
   line-height: 0.9;
   letter-spacing: -0.04em;
-  color: var(--tan);
+  color: var(--peri);
 }
 
 .rating-copy {
@@ -665,7 +668,7 @@ a:hover {
 }
 
 .starbar-base {
-  color: rgba(227, 199, 164, 0.35);
+  color: rgba(121, 182, 255, 0.35);
 }
 
 .starbar-fill {
@@ -673,7 +676,7 @@ a:hover {
   inset: 0 auto 0 0;
   overflow: hidden;
   white-space: nowrap;
-  color: var(--tan);
+  color: var(--peri);
 }
 
 .reviews-toolbar {
@@ -725,7 +728,7 @@ a:hover {
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   padding-bottom: 0.35rem;
-  scrollbar-color: rgba(197, 208, 255, 0.45) transparent;
+  scrollbar-color: rgba(121, 182, 255, 0.45) transparent;
 }
 
 .review-card {
@@ -743,8 +746,8 @@ a:hover {
   margin: 0 0 0.7rem;
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
-  background: rgba(227, 199, 164, 0.14);
-  color: var(--tan);
+  background: rgba(43, 85, 255, 0.16);
+  color: var(--peri);
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 700;
@@ -787,7 +790,7 @@ a:hover {
   height: 4px;
   margin: 0 0 1rem;
   border-radius: 999px;
-  background: rgba(197, 208, 255, 0.16);
+  background: rgba(43, 85, 255, 0.16);
   overflow: hidden;
 }
 
@@ -855,7 +858,7 @@ textarea {
   min-height: 48px;
   padding: 0.8rem 0.9rem;
   border-radius: 0.8rem;
-  border: 1px solid rgba(197, 208, 255, 0.38);
+  border: 1px solid rgba(43, 85, 255, 0.45);
   background: var(--bg);
   color: var(--ink);
   color-scheme: dark;
@@ -870,8 +873,8 @@ textarea {
 select {
   appearance: none;
   background-image:
-    linear-gradient(45deg, transparent 50%, #c5d0ff 50%),
-    linear-gradient(135deg, #c5d0ff 50%, transparent 50%);
+    linear-gradient(45deg, transparent 50%, #79b6ff 50%),
+    linear-gradient(135deg, #79b6ff 50%, transparent 50%);
   background-position:
     calc(100% - 1.15rem) 55%,
     calc(100% - 0.75rem) 55%;
@@ -929,7 +932,7 @@ fieldset[aria-invalid="true"] .choice {
 
 .choice:has(input:checked) {
   border-color: var(--peri);
-  background: rgba(197, 208, 255, 0.1);
+  background: rgba(43, 85, 255, 0.14);
 }
 
 .choice:has(input:focus-visible) {
@@ -1122,9 +1125,9 @@ fieldset[aria-invalid="true"] .choice {
   place-items: center;
   margin-bottom: 1rem;
   border-radius: 50%;
-  color: var(--tan);
-  border: 1px solid var(--tan);
-  background: rgba(227, 199, 164, 0.12);
+  color: var(--peri);
+  border: 1px solid var(--peri);
+  background: rgba(43, 85, 255, 0.12);
 }
 
 .js .progress {
@@ -1305,21 +1308,36 @@ fieldset[aria-invalid="true"] .choice {
     padding: 6rem 0;
   }
 
-  .services-art {
-    top: 2rem;
-    right: 3%;
-    width: min(24rem, 30vw);
-    height: 12rem;
-    opacity: 1;
+  .services-copy {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 1.75rem 1.4rem 2rem;
+    background: #060808;
   }
 
-  .services-art svg {
-    width: 150%;
-    margin-top: -22%;
+  .services-intro,
+  .service-tiles {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .services-art {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    width: min(88rem, 128%);
+    margin: 0;
+    transform: translate(-50%, -50%);
   }
 
   .service-tiles {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  .service-tile h3 {
+    font-size: clamp(1.15rem, 1.4vw, 1.6rem);
+    white-space: nowrap;
   }
 
   .carousel-track {
@@ -1329,7 +1347,7 @@ fieldset[aria-invalid="true"] .choice {
 
 @media (min-width: 1200px) {
   .service-tiles {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1376,7 +1394,7 @@ fieldset[aria-invalid="true"] .choice {
 
   .sticky-call:hover {
     color: var(--ink-on-tan);
-    background: #ecd4b6;
+    background: #3d64ff;
   }
 
   .sticky-call:focus-visible {
@@ -1406,4 +1424,132 @@ fieldset[aria-invalid="true"] .choice {
 ::selection {
   background: var(--tan);
   color: var(--ink-on-tan);
+}
+
+.services-intro {
+  min-width: 0;
+}
+
+.brand svg,
+.sticky-call svg,
+.facebook-icon,
+.success-mark svg {
+  display: inline-block;
+  max-width: none;
+}
+
+.tooth {
+  position: fixed;
+  z-index: 30;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  width: 4.5rem;
+  pointer-events: none;
+  color: var(--peri-text);
+}
+
+.tooth img {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  transform-origin: 50% 50%;
+}
+
+.tooth p {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 959px) {
+  .tooth,
+  .sc-grain {
+    display: none;
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-lines {
+  position: absolute;
+  width: min(46%, 34rem);
+  height: 3.25rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-lines--top {
+  top: 0.35rem;
+  right: 0;
+}
+
+.card-lines--bottom {
+  left: 0;
+  bottom: 0.6rem;
+}
+
+.corner-gear {
+  position: absolute;
+  width: min(22rem, 42vw);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.corner-gear--tr {
+  top: -6rem;
+  right: -7rem;
+}
+
+.corner-gear--bl {
+  bottom: -15rem;
+  left: -13rem;
+}
+
+.hero-grid,
+.hero-art {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-art img {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (max-width: 899px) {
+  .corner-gear {
+    width: 9.5rem;
+    opacity: 0.9;
+  }
+
+  .corner-gear--tr {
+    top: -3.2rem;
+    right: -3.4rem;
+  }
+
+  .corner-gear--bl {
+    bottom: -6.5rem;
+    left: -5rem;
+  }
+
+  .card-lines {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooth img {
+    transform: none !important;
+  }
 }

@@ -1,19 +1,27 @@
 ---
 import site from '../data/site.json';
 import ratingFile from '../data/rating.json';
-import HeroArt from './HeroArt.astro';
 import { presentRating } from '../lib/rating-display.js';
 
 const rating = presentRating(ratingFile);
+const base = import.meta.env.BASE_URL;
 ---
 
-<section class="hero">
+<section class="hero" data-sc-act="flow" data-chapter="Open" data-sc-drift="#060808">
+  <svg class="card-lines card-lines--top" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 16 H430 L530 64 H800" fill="none" stroke="#2b55ff" stroke-width="4"></path>
+  </svg>
+  <svg class="card-lines card-lines--bottom" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64 H280 L390 16 H800" fill="none" stroke="#2b55ff" stroke-width="4"></path>
+  </svg>
+  <img class="corner-gear corner-gear--tr" src={`${base}gear-corner.svg`} alt="" width="430" height="430" />
+  <img class="corner-gear corner-gear--bl" src={`${base}gear-corner.svg`} alt="" width="430" height="430" />
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Mobile mechanic · Austin, Manor & surrounding areas</p>
-      <h1>Skip the tow<br />for most jobs.</h1>
+      <h1 data-sc-cue="0">Skip the tow<br />for most jobs.</h1>
       <p class="lede">
-        AT Mobile Mechanics comes to your vehicle at home, at work, or wherever it stopped. Based in {site.serviceAreaLabel}.
+        AT Mobile Mechanics comes to the vehicle. Home, work, or wherever it stopped. The service area is {site.serviceAreaLabel}.
         Open 24 hours, 7 days.
       </p>
       <div class="cta-row">
@@ -31,8 +39,8 @@ const rating = presentRating(ratingFile);
         <li>{site.serviceAreaLabel}</li>
       </ul>
     </div>
-    <div class="hero-art">
-      <HeroArt />
+    <div class="hero-art" data-sc-parallax="-0.12">
+      <img src={`${base}brand-logo.svg`} alt="" width="1098" height="886" />
     </div>
   </div>
 </section>

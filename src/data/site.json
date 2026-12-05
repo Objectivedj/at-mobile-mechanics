@@ -23,16 +23,16 @@
   "form": {
     "provider": "formsubmit",
     "recipient": "nero.industries.it@gmail.com",
-    "subject": "New service request — AT Mobile Mechanics",
+    "subject": "New service request, AT Mobile Mechanics",
     "autoresponse": "Thanks for requesting service from AT Mobile Mechanics. We received your request and will follow up by phone, text, or email. If you need help sooner, call (512) 360-7874."
   },
   "contactMethods": ["Phone call", "Text", "Email"],
   "drivableOptions": ["Yes", "No", "Not sure"],
   "timeWindows": [
     "As soon as possible",
-    "Morning (about 8am–12pm)",
-    "Afternoon (about 12pm–5pm)",
-    "Evening (about 5pm–9pm)",
+    "Morning (about 8am to 12pm)",
+    "Afternoon (about 12pm to 5pm)",
+    "Evening (about 5pm to 9pm)",
     "Overnight",
     "Flexible"
   ],
@@ -40,7 +40,7 @@
     { "id": "ac", "name": "AC", "summary": "A/C diagnosis and recharge." },
     { "id": "diesel", "name": "Diesel", "summary": "Diesel engine service." },
     { "id": "gas", "name": "Gas", "summary": "Gas engine service." },
-    { "id": "boat", "name": "Boat", "summary": "Boat motor and trailer work." },
+    { "id": "boat", "name": "Boat", "summary": "Boat motors and engines." },
     { "id": "brakes", "name": "Brakes", "summary": "Pads, rotors and brake checks." },
     { "id": "tuning", "name": "Performance Tuning", "summary": "Performance tuning and upgrades." },
     { "id": "aftermarket", "name": "Aftermarket Installation", "summary": "Installing aftermarket parts." },

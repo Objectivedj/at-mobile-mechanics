@@ -77,7 +77,7 @@ test('homepage markup, form endpoint, and structured data', () => {
   assert.match(html, /role="region"/);
   assert.match(html, /aria-label="Customer reviews"/);
   assert.match(html, /aria-controls="site-nav-panel"/);
-  assert.match(html, /Placeholder — not a real review/);
+  assert.match(html, /Placeholder\. Not a real review\./);
   assert.match(html, /Other \/ not sure/);
   for (const name of ['AC', 'Diesel', 'Gas', 'Boat', 'Brakes', 'Performance Tuning', 'Aftermarket Installation', 'Diagnostics', 'Trailer', 'Rebuilds', 'Suspension', 'Electrical']) {
     assert.match(html, new RegExp(`>${name}<`));

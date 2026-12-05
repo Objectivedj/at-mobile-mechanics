@@ -67,7 +67,7 @@ export function validateAll(values, ctx) {
 
   if (!trim(values.email)) fail('email', 'Add an email so we can send a confirmation.');
   else if (!EMAIL.test(trim(values.email)) || trim(values.email).length > 120) {
-    fail('email', 'That email doesn’t look complete.');
+    fail('email', 'That email does not look complete.');
   }
 
   if (!ctx.contactMethods.includes(values.contact)) fail('contact', 'Choose phone, text, or email.');
@@ -116,7 +116,7 @@ export function validateAll(values, ctx) {
   latest.setDate(latest.getDate() + 365);
   const latestText = localDateString(latest);
   if (!date) fail('date', 'Pick a preferred date.');
-  else if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('date', 'That date doesn’t look right.');
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('date', 'That date does not look right.');
   else if (date < today) fail('date', 'Pick today or a later date.');
   else if (date > latestText) fail('date', 'Pick a date within the next year.');
 
